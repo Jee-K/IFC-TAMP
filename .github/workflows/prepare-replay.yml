@@ -1,0 +1,83 @@
+name: Grid E replay capture
+on:
+  push:
+    branches: [experiment/grid90-test]
+    paths: ['.github/workflows/prepare-replay.yml']
+permissions:
+  contents: read
+  statuses: write
+jobs:
+  capture:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 62
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [17, 23]
+    env:
+      SEED: ${{ matrix.seed }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Reproduce the 11 placements
+        run: |
+          python experiments/bay10/control.py clear
+          python -m pip install -r requirements.txt
+          python downward/build.py release -j2
+          python -u examples/pybullet/tamp/run_100_experiments.py \
+            --scene "$PWD/probe.json" --runs 1 --seed-start "$SEED" --planning staged --max-time 300 \
+            --timeout 2700 --touch-cap 3 --base-planners birrt --task-planner ff-lazy --algorithm adaptive \
+            --mppi off --clutter 0 --output "$RUNNER_TEMP/diag"
+      - name: Package portable trajectory and audit it
+        run: |
+          python - <<'PY'
+          import csv,os,json,shutil
+          from pathlib import Path
+          d=Path(os.environ['RUNNER_TEMP'])/'diag'
+          row=next(csv.DictReader((d/'runs.csv').open()))
+          print(row)
+          assert row['status']=='success' and float(row['places'])==11 and float(row['disconnects'])==14
+          dest=Path('capture')
+          dest.mkdir()
+          shutil.copy('probe.json',dest/'scene.json')
+          plan=json.loads(Path(row['plan_json']).read_text())
+          plan['metadata']['scene_file']='scene.json'
+          # Restore physical plate names and slot indices from the original scene.
+          # The four temporary planner groups use four slots on one plate.
+          for a in plan['actions']:
+              if a['type']=='place' and a['placement_group'].startswith('joist_'):
+                  a['placement_rank']=1+int(a['placement_group'].split('_')[1])
+                  a['placement_group']='grp_0'
+          assert [a['object_name'] for a in plan['actions'] if a['type']=='place'][-1]=='J_MC_2'
+          (dest/'plan.json').write_text(json.dumps(plan,separators=(',',':')))
+          PY
+          cd capture
+          python ../examples/pybullet/tamp/replay_plan.py plan.json --audit --headless --report audit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: replay-${{ matrix.seed }}
+          path: capture/
+          retention-days: 7
+          if-no-files-found: error
+      - name: Summarize
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json,os,subprocess
+          from pathlib import Path
+          e=os.environ
+          p=Path('capture/audit.json')
+          a=json.loads(p.read_text()) if p.exists() else {}
+          msg=str([a.get('valid'),a.get('samples'),len(a.get('placements',[])),a.get('failure_counts'),len(a.get('missing_arm_transitions',[]))])
+          print(msg)
+          subprocess.run(['gh','api','--silent','--method','POST','repos/'+e['GITHUB_REPOSITORY']+'/statuses/'+e['GITHUB_SHA'],'-f','context=audit/'+e['SEED'],'-f','state='+('success' if a.get('valid') else 'failure'),'-f','description='+msg[:139]],check=True)
+          PY
