@@ -1,0 +1,108 @@
+{
+  "valid": true,
+  "samples": 72017,
+  "failure_counts": {},
+  "events": [],
+  "missing_arm_transitions": [],
+  "placements": [
+    {
+      "body": "J_NC_2",
+      "position_error_m": 8.287798296947986e-06,
+      "orientation_error_rad": 1.1422495780430472e-06,
+      "group": "grp_0",
+      "rank": 1,
+      "upright": false,
+      "orientation_correct": true
+    },
+    {
+      "body": "J_NC_3",
+      "position_error_m": 1.2078404340980056e-05,
+      "orientation_error_rad": 2.174752879042498e-06,
+      "group": "grp_0",
+      "rank": 2,
+      "upright": false,
+      "orientation_correct": true
+    },
+    {
+      "body": "J_NC_1",
+      "position_error_m": 1.2315065884934788e-05,
+      "orientation_error_rad": 2.186158291708734e-06,
+      "group": "grp_0",
+      "rank": 3,
+      "upright": false,
+      "orientation_correct": true
+    },
+    {
+      "body": "J_NC_0",
+      "position_error_m": 0.0004611502024204291,
+      "orientation_error_rad": 7.896069497337406e-05,
+      "group": "grp_0",
+      "rank": 4,
+      "upright": false,
+      "orientation_correct": true
+    },
+    {
+      "body": "B_NC_N",
+      "position_error_m": 0.00016365872046486145,
+      "orientation_error_rad": 3.539552461229561e-05,
+      "group": "grp_1",
+      "rank": 1,
+      "upright": false,
+      "orientation_correct": true
+    },
+    {
+      "body": "B_NC_S",
+      "position_error_m": 1.7318653837622657e-05,
+      "orientation_error_rad": 3.917163562929721e-06,
+      "group": "grp_1",
+      "rank": 2,
+      "upright": false,
+      "orientation_correct": true
+    },
+    {
+      "body": "C_NC_S0",
+      "position_error_m": 1.0263308519222034e-05,
+      "orientation_error_rad": 2.7624679151195024e-06,
+      "group": "grp_2",
+      "rank": 1,
+      "upright": true,
+      "orientation_correct": true
+    },
+    {
+      "body": "C_NC_S1",
+      "position_error_m": 6.5989122193912394e-06,
+      "orientation_error_rad": 1.933479497827199e-06,
+      "group": "grp_2",
+      "rank": 2,
+      "upright": true,
+      "orientation_correct": true
+    },
+    {
+      "body": "C_NC_N0",
+      "position_error_m": 5.7623182218475606e-05,
+      "orientation_error_rad": 3.169571911982787e-06,
+      "group": "grp_2",
+      "rank": 3,
+      "upright": true,
+      "orientation_correct": true
+    },
+    {
+      "body": "C_NC_N1",
+      "position_error_m": 5.8241374522931995e-05,
+      "orientation_error_rad": 0.00010452132492203342,
+      "group": "grp_2",
+      "rank": 4,
+      "upright": true,
+      "orientation_correct": true
+    },
+    {
+      "body": "J_MC_2",
+      "position_error_m": 1.1574497869603047e-05,
+      "orientation_error_rad": 2.794275664208002e-06,
+      "group": "grp_3",
+      "rank": 1,
+      "upright": false,
+      "orientation_correct": true
+    }
+  ]
+}

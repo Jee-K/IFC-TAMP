@@ -1,0 +1,3411 @@
+{
+  "schema_version": 2,
+  "source_ifc": "GridE_access.ifc",
+  "members": [
+    {
+      "name": "B_NW_S",
+      "guid": "0Bk1Gd_KfMQemgcAr7YMpm",
+      "source_type": "Beam",
+      "ifc_type": "IfcBeam",
+      "aabb_min": [
+        -1.36,
+        0.72,
+        0.64
+      ],
+      "aabb_max": [
+        -0.76,
+        0.76,
+        0.67
+      ],
+      "dimensions": [
+        0.6,
+        0.04,
+        0.03
+      ],
+      "center": [
+        -1.06,
+        0.74,
+        0.655
+      ],
+      "group": "grp_5",
+      "removal_rank": 5
+    },
+    {
+      "name": "B_NW_N",
+      "guid": "0TylBitkDH2BjUVQ8SwPdH",
+      "source_type": "Beam",
+      "ifc_type": "IfcBeam",
+      "aabb_min": [
+        -1.36,
+        1.1,
+        0.64
+      ],
+      "aabb_max": [
+        -0.76,
+        1.14,
+        0.67
+      ],
+      "dimensions": [
+        0.6,
+        0.04,
+        0.03
+      ],
+      "center": [
+        -1.06,
+        1.12,
+        0.655
+      ],
+      "group": "grp_5",
+      "removal_rank": 5
+    },
+    {
+      "name": "B_NC_S",
+      "guid": "0mDoAVx2bRwABYYeOj5mXE",
+      "source_type": "Beam",
+      "ifc_type": "IfcBeam",
+      "aabb_min": [
+        -0.3,
+        0.72,
+        0.64
+      ],
+      "aabb_max": [
+        0.3,
+        0.76,
+        0.67
+      ],
+      "dimensions": [
+        0.6,
+        0.04,
+        0.03
+      ],
+      "center": [
+        0.0,
+        0.74,
+        0.655
+      ],
+      "group": "grp_1",
+      "removal_rank": 1
+    },
+    {
+      "name": "B_MW_S",
+      "guid": "0p5byle9rNfRvOiQo6fEPn",
+      "source_type": "Beam",
+      "ifc_type": "IfcBeam",
+      "aabb_min": [
+        -1.36,
+        -0.21,
+        0.64
+      ],
+      "aabb_max": [
+        -0.76,
+        -0.17,
+        0.67
+      ],
+      "dimensions": [
+        0.6,
+        0.04,
+        0.03
+      ],
+      "center": [
+        -1.06,
+        -0.19,
+        0.655
+      ],
+      "group": "grp_5",
+      "removal_rank": 5
+    },
+    {
+      "name": "B_NE_N",
+      "guid": "0xsffxPW5KiAxXmnrGK5NV",
+      "source_type": "Beam",
+      "ifc_type": "IfcBeam",
+      "aabb_min": [
+        0.76,
+        1.1,
+        0.64
+      ],
+      "aabb_max": [
+        1.36,
+        1.14,
+        0.67
+      ],
+      "dimensions": [
+        0.6,
+        0.04,
+        0.03
+      ],
+      "center": [
+        1.06,
+        1.12,
+        0.655
+      ],
+      "group": "grp_5",
+      "removal_rank": 5
+    },
+    {
+      "name": "B_SC_S",
+      "guid": "1DHvzl59bG68Ous0KooL9O",
+      "source_type": "Beam",
+      "ifc_type": "IfcBeam",
+      "aabb_min": [
+        -0.3,
+        -1.14,
+        0.64
+      ],
+      "aabb_max": [
+        0.3,
+        -1.1,
+        0.67
+      ],
+      "dimensions": [
+        0.6,
+        0.04,
+        0.03
+      ],
+      "center": [
+        0.0,
+        -1.12,
+        0.655
+      ],
+      "group": "grp_5",
+      "removal_rank": 5
+    },
+    {
+      "name": "B_SE_N",
+      "guid": "1GSSvGmpHRMhGPSqM4RJzm",
+      "source_type": "Beam",
+      "ifc_type": "IfcBeam",
+      "aabb_min": [
+        0.76,
+        -0.76,
+        0.64
+      ],
+      "aabb_max": [
+        1.36,
+        -0.72,
+        0.67
+      ],
+      "dimensions": [
+        0.6,
+        0.04,
+        0.03
+      ],
+      "center": [
+        1.06,
+        -0.74,
+        0.655
+      ],
+      "group": "grp_5",
+      "removal_rank": 5
+    },
+    {
+      "name": "B_ME_S",
+      "guid": "1X5bBEYPHRw9Vz6$Js9oFl",
+      "source_type": "Beam",
+      "ifc_type": "IfcBeam",
+      "aabb_min": [
+        0.76,
+        -0.21,
+        0.64
+      ],
+      "aabb_max": [
+        1.36,
+        -0.17,
+        0.67
+      ],
+      "dimensions": [
+        0.6,
+        0.04,
+        0.03
+      ],
+      "center": [
+        1.06,
+        -0.19,
+        0.655
+      ],
+      "group": "grp_5",
+      "removal_rank": 5
+    },
+    {
+      "name": "B_SE_S",
+      "guid": "252b2gSv1H3vLVQXxq$Zg6",
+      "source_type": "Beam",
+      "ifc_type": "IfcBeam",
+      "aabb_min": [
+        0.76,
+        -1.14,
+        0.64
+      ],
+      "aabb_max": [
+        1.36,
+        -1.1,
+        0.67
+      ],
+      "dimensions": [
+        0.6,
+        0.04,
+        0.03
+      ],
+      "center": [
+        1.06,
+        -1.12,
+        0.655
+      ],
+      "group": "grp_5",
+      "removal_rank": 5
+    },
+    {
+      "name": "B_NE_S",
+      "guid": "2OMBkDrbTH6h4O1fIj5oAC",
+      "source_type": "Beam",
+      "ifc_type": "IfcBeam",
+      "aabb_min": [
+        0.76,
+        0.72,
+        0.64
+      ],
+      "aabb_max": [
+        1.36,
+        0.76,
+        0.67
+      ],
+      "dimensions": [
+        0.6,
+        0.04,
+        0.03
+      ],
+      "center": [
+        1.06,
+        0.74,
+        0.655
+      ],
+      "group": "grp_5",
+      "removal_rank": 5
+    },
+    {
+      "name": "B_SW_S",
+      "guid": "2_lhGOAB5HZuEuAvE9xcSz",
+      "source_type": "Beam",
+      "ifc_type": "IfcBeam",
+      "aabb_min": [
+        -1.36,
+        -1.14,
+        0.64
+      ],
+      "aabb_max": [
+        -0.76,
+        -1.1,
+        0.67
+      ],
+      "dimensions": [
+        0.6,
+        0.04,
+        0.03
+      ],
+      "center": [
+        -1.06,
+        -1.12,
+        0.655
+      ],
+      "group": "grp_5",
+      "removal_rank": 5
+    },
+    {
+      "name": "B_MW_N",
+      "guid": "2bp444Y3fJFxb3osAe2GvQ",
+      "source_type": "Beam",
+      "ifc_type": "IfcBeam",
+      "aabb_min": [
+        -1.36,
+        0.17,
+        0.64
+      ],
+      "aabb_max": [
+        -0.76,
+        0.21,
+        0.67
+      ],
+      "dimensions": [
+        0.6,
+        0.04,
+        0.03
+      ],
+      "center": [
+        -1.06,
+        0.19,
+        0.655
+      ],
+      "group": "grp_5",
+      "removal_rank": 5
+    },
+    {
+      "name": "B_SC_N",
+      "guid": "2gE0T0yPvOKOpl1EjOaDS6",
+      "source_type": "Beam",
+      "ifc_type": "IfcBeam",
+      "aabb_min": [
+        -0.3,
+        -0.76,
+        0.64
+      ],
+      "aabb_max": [
+        0.3,
+        -0.72,
+        0.67
+      ],
+      "dimensions": [
+        0.6,
+        0.04,
+        0.03
+      ],
+      "center": [
+        0.0,
+        -0.74,
+        0.655
+      ],
+      "group": "grp_5",
+      "removal_rank": 5
+    },
+    {
+      "name": "B_SW_N",
+      "guid": "2nl2942n9PjBTF4xUUqaLF",
+      "source_type": "Beam",
+      "ifc_type": "IfcBeam",
+      "aabb_min": [
+        -1.36,
+        -0.76,
+        0.64
+      ],
+      "aabb_max": [
+        -0.76,
+        -0.72,
+        0.67
+      ],
+      "dimensions": [
+        0.6,
+        0.04,
+        0.03
+      ],
+      "center": [
+        -1.06,
+        -0.74,
+        0.655
+      ],
+      "group": "grp_5",
+      "removal_rank": 5
+    },
+    {
+      "name": "B_MC_S",
+      "guid": "2rn7WdczPScxSi1ljzI7UZ",
+      "source_type": "Beam",
+      "ifc_type": "IfcBeam",
+      "aabb_min": [
+        -0.3,
+        -0.21,
+        0.64
+      ],
+      "aabb_max": [
+        0.3,
+        -0.17,
+        0.67
+      ],
+      "dimensions": [
+        0.6,
+        0.04,
+        0.03
+      ],
+      "center": [
+        0.0,
+        -0.19,
+        0.655
+      ],
+      "group": "grp_5",
+      "removal_rank": 5
+    },
+    {
+      "name": "B_MC_N",
+      "guid": "3ZkPjwKF9PZut4KUARJIUU",
+      "source_type": "Beam",
+      "ifc_type": "IfcBeam",
+      "aabb_min": [
+        -0.3,
+        0.17,
+        0.64
+      ],
+      "aabb_max": [
+        0.3,
+        0.21,
+        0.67
+      ],
+      "dimensions": [
+        0.6,
+        0.04,
+        0.03
+      ],
+      "center": [
+        0.0,
+        0.19,
+        0.655
+      ],
+      "group": "grp_5",
+      "removal_rank": 5
+    },
+    {
+      "name": "B_NC_N",
+      "guid": "3dGTGN71vS5R9GayZDx8_P",
+      "source_type": "Beam",
+      "ifc_type": "IfcBeam",
+      "aabb_min": [
+        -0.3,
+        1.1,
+        0.64
+      ],
+      "aabb_max": [
+        0.3,
+        1.14,
+        0.67
+      ],
+      "dimensions": [
+        0.6,
+        0.04,
+        0.03
+      ],
+      "center": [
+        0.0,
+        1.12,
+        0.655
+      ],
+      "group": "grp_1",
+      "removal_rank": 1
+    },
+    {
+      "name": "B_ME_N",
+      "guid": "3tX6izBDDPD8_O2nihlDmg",
+      "source_type": "Beam",
+      "ifc_type": "IfcBeam",
+      "aabb_min": [
+        0.76,
+        0.17,
+        0.64
+      ],
+      "aabb_max": [
+        1.36,
+        0.21,
+        0.67
+      ],
+      "dimensions": [
+        0.6,
+        0.04,
+        0.03
+      ],
+      "center": [
+        1.06,
+        0.19,
+        0.655
+      ],
+      "group": "grp_5",
+      "removal_rank": 5
+    },
+    {
+      "name": "C_MC_N1",
+      "guid": "01I_01ro5Ughc$qtefwDZK",
+      "source_type": "Column",
+      "ifc_type": "IfcColumn",
+      "aabb_min": [
+        0.26,
+        0.17,
+        0.0
+      ],
+      "aabb_max": [
+        0.3,
+        0.21,
+        0.64
+      ],
+      "dimensions": [
+        0.04,
+        0.04,
+        0.64
+      ],
+      "center": [
+        0.28,
+        0.19,
+        0.32
+      ],
+      "group": "grp_6",
+      "removal_rank": 6
+    },
+    {
+      "name": "C_NE_S0",
+      "guid": "0DPTtI04rPfu5pVrV3O4fz",
+      "source_type": "Column",
+      "ifc_type": "IfcColumn",
+      "aabb_min": [
+        0.76,
+        0.72,
+        0.0
+      ],
+      "aabb_max": [
+        0.8,
+        0.76,
+        0.64
+      ],
+      "dimensions": [
+        0.04,
+        0.04,
+        0.64
+      ],
+      "center": [
+        0.78,
+        0.74,
+        0.32
+      ],
+      "group": "grp_6",
+      "removal_rank": 6
+    },
+    {
+      "name": "C_SW_N0",
+      "guid": "0L5jkNVcLNDuKDV5FmB0Vn",
+      "source_type": "Column",
+      "ifc_type": "IfcColumn",
+      "aabb_min": [
+        -1.36,
+        -0.76,
+        0.0
+      ],
+      "aabb_max": [
+        -1.32,
+        -0.72,
+        0.64
+      ],
+      "dimensions": [
+        0.04,
+        0.04,
+        0.64
+      ],
+      "center": [
+        -1.34,
+        -0.74,
+        0.32
+      ],
+      "group": "grp_6",
+      "removal_rank": 6
+    },
+    {
+      "name": "C_MW_S0",
+      "guid": "0NBXw1Mt1KWB0Yynq5A87X",
+      "source_type": "Column",
+      "ifc_type": "IfcColumn",
+      "aabb_min": [
+        -1.36,
+        -0.21,
+        0.0
+      ],
+      "aabb_max": [
+        -1.32,
+        -0.17,
+        0.64
+      ],
+      "dimensions": [
+        0.04,
+        0.04,
+        0.64
+      ],
+      "center": [
+        -1.34,
+        -0.19,
+        0.32
+      ],
+      "group": "grp_6",
+      "removal_rank": 6
+    },
+    {
+      "name": "C_MW_N1",
+      "guid": "0TsL3LZcjJie6VCqZyHZpE",
+      "source_type": "Column",
+      "ifc_type": "IfcColumn",
+      "aabb_min": [
+        -0.8,
+        0.17,
+        0.0
+      ],
+      "aabb_max": [
+        -0.76,
+        0.21,
+        0.64
+      ],
+      "dimensions": [
+        0.04,
+        0.04,
+        0.64
+      ],
+      "center": [
+        -0.78,
+        0.19,
+        0.32
+      ],
+      "group": "grp_6",
+      "removal_rank": 6
+    },
+    {
+      "name": "C_ME_S1",
+      "guid": "0kJPDdaczLDuoa_RcCMig8",
+      "source_type": "Column",
+      "ifc_type": "IfcColumn",
+      "aabb_min": [
+        1.32,
+        -0.21,
+        0.0
+      ],
+      "aabb_max": [
+        1.36,
+        -0.17,
+        0.64
+      ],
+      "dimensions": [
+        0.04,
+        0.04,
+        0.64
+      ],
+      "center": [
+        1.34,
+        -0.19,
+        0.32
+      ],
+      "group": "grp_6",
+      "removal_rank": 6
+    },
+    {
+      "name": "C_NE_N0",
+      "guid": "0mGE3rR1rJ$P$lqWyXLbGn",
+      "source_type": "Column",
+      "ifc_type": "IfcColumn",
+      "aabb_min": [
+        0.76,
+        1.1,
+        0.0
+      ],
+      "aabb_max": [
+        0.8,
+        1.14,
+        0.64
+      ],
+      "dimensions": [
+        0.04,
+        0.04,
+        0.64
+      ],
+      "center": [
+        0.78,
+        1.12,
+        0.32
+      ],
+      "group": "grp_6",
+      "removal_rank": 6
+    },
+    {
+      "name": "C_MC_S0",
+      "guid": "0xIsNuou1HohKyvR4GBaBa",
+      "source_type": "Column",
+      "ifc_type": "IfcColumn",
+      "aabb_min": [
+        -0.3,
+        -0.21,
+        0.0
+      ],
+      "aabb_max": [
+        -0.26,
+        -0.17,
+        0.64
+      ],
+      "dimensions": [
+        0.04,
+        0.04,
+        0.64
+      ],
+      "center": [
+        -0.28,
+        -0.19,
+        0.32
+      ],
+      "group": "grp_6",
+      "removal_rank": 6
+    },
+    {
+      "name": "C_NW_N1",
+      "guid": "19THYw0aXHYh02E1BVuFr1",
+      "source_type": "Column",
+      "ifc_type": "IfcColumn",
+      "aabb_min": [
+        -0.8,
+        1.1,
+        0.0
+      ],
+      "aabb_max": [
+        -0.76,
+        1.14,
+        0.64
+      ],
+      "dimensions": [
+        0.04,
+        0.04,
+        0.64
+      ],
+      "center": [
+        -0.78,
+        1.12,
+        0.32
+      ],
+      "group": "grp_6",
+      "removal_rank": 6
+    },
+    {
+      "name": "C_MW_S1",
+      "guid": "1CIro2XV9T2wK2p8N3oo9x",
+      "source_type": "Column",
+      "ifc_type": "IfcColumn",
+      "aabb_min": [
+        -0.8,
+        -0.21,
+        0.0
+      ],
+      "aabb_max": [
+        -0.76,
+        -0.17,
+        0.64
+      ],
+      "dimensions": [
+        0.04,
+        0.04,
+        0.64
+      ],
+      "center": [
+        -0.78,
+        -0.19,
+        0.32
+      ],
+      "group": "grp_6",
+      "removal_rank": 6
+    },
+    {
+      "name": "C_ME_N0",
+      "guid": "1FY4i$Bo9TuxN8PKPdEKSe",
+      "source_type": "Column",
+      "ifc_type": "IfcColumn",
+      "aabb_min": [
+        0.76,
+        0.17,
+        0.0
+      ],
+      "aabb_max": [
+        0.8,
+        0.21,
+        0.64
+      ],
+      "dimensions": [
+        0.04,
+        0.04,
+        0.64
+      ],
+      "center": [
+        0.78,
+        0.19,
+        0.32
+      ],
+      "group": "grp_6",
+      "removal_rank": 6
+    },
+    {
+      "name": "C_NW_S1",
+      "guid": "1HpLME7U1ThxqEjcF8AjL3",
+      "source_type": "Column",
+      "ifc_type": "IfcColumn",
+      "aabb_min": [
+        -0.8,
+        0.72,
+        0.0
+      ],
+      "aabb_max": [
+        -0.76,
+        0.76,
+        0.64
+      ],
+      "dimensions": [
+        0.04,
+        0.04,
+        0.64
+      ],
+      "center": [
+        -0.78,
+        0.74,
+        0.32
+      ],
+      "group": "grp_6",
+      "removal_rank": 6
+    },
+    {
+      "name": "C_NW_S0",
+      "guid": "1OvQYm3jbLIhP0nHGZvNuu",
+      "source_type": "Column",
+      "ifc_type": "IfcColumn",
+      "aabb_min": [
+        -1.36,
+        0.72,
+        0.0
+      ],
+      "aabb_max": [
+        -1.32,
+        0.76,
+        0.64
+      ],
+      "dimensions": [
+        0.04,
+        0.04,
+        0.64
+      ],
+      "center": [
+        -1.34,
+        0.74,
+        0.32
+      ],
+      "group": "grp_6",
+      "removal_rank": 6
+    },
+    {
+      "name": "C_NC_S0",
+      "guid": "1Pkxu$PNvUR9AgPgx6or0L",
+      "source_type": "Column",
+      "ifc_type": "IfcColumn",
+      "aabb_min": [
+        -0.3,
+        0.72,
+        0.0
+      ],
+      "aabb_max": [
+        -0.26,
+        0.76,
+        0.64
+      ],
+      "dimensions": [
+        0.04,
+        0.04,
+        0.64
+      ],
+      "center": [
+        -0.28,
+        0.74,
+        0.32
+      ],
+      "group": "grp_2",
+      "removal_rank": 2
+    },
+    {
+      "name": "C_SE_S1",
+      "guid": "1dJpHq3t1PT82GwiXNsoAZ",
+      "source_type": "Column",
+      "ifc_type": "IfcColumn",
+      "aabb_min": [
+        1.32,
+        -1.14,
+        0.0
+      ],
+      "aabb_max": [
+        1.36,
+        -1.1,
+        0.64
+      ],
+      "dimensions": [
+        0.04,
+        0.04,
+        0.64
+      ],
+      "center": [
+        1.34,
+        -1.12,
+        0.32
+      ],
+      "group": "grp_6",
+      "removal_rank": 6
+    },
+    {
+      "name": "C_NC_S1",
+      "guid": "1gxM6fi3rPgR_J4e4xf02M",
+      "source_type": "Column",
+      "ifc_type": "IfcColumn",
+      "aabb_min": [
+        0.26,
+        0.72,
+        0.0
+      ],
+      "aabb_max": [
+        0.3,
+        0.76,
+        0.64
+      ],
+      "dimensions": [
+        0.04,
+        0.04,
+        0.64
+      ],
+      "center": [
+        0.28,
+        0.74,
+        0.32
+      ],
+      "group": "grp_2",
+      "removal_rank": 2
+    },
+    {
+      "name": "C_ME_N1",
+      "guid": "1onwNwHkTQRuYdKW0SoEne",
+      "source_type": "Column",
+      "ifc_type": "IfcColumn",
+      "aabb_min": [
+        1.32,
+        0.17,
+        0.0
+      ],
+      "aabb_max": [
+        1.36,
+        0.21,
+        0.64
+      ],
+      "dimensions": [
+        0.04,
+        0.04,
+        0.64
+      ],
+      "center": [
+        1.34,
+        0.19,
+        0.32
+      ],
+      "group": "grp_6",
+      "removal_rank": 6
+    },
+    {
+      "name": "C_SE_N0",
+      "guid": "2$HzKKH$bNgevoI9aan6HM",
+      "source_type": "Column",
+      "ifc_type": "IfcColumn",
+      "aabb_min": [
+        0.76,
+        -0.76,
+        0.0
+      ],
+      "aabb_max": [
+        0.8,
+        -0.72,
+        0.64
+      ],
+      "dimensions": [
+        0.04,
+        0.04,
+        0.64
+      ],
+      "center": [
+        0.78,
+        -0.74,
+        0.32
+      ],
+      "group": "grp_6",
+      "removal_rank": 6
+    },
+    {
+      "name": "C_ME_S0",
+      "guid": "28PP5Jx8vNRAAWtNV3T2D0",
+      "source_type": "Column",
+      "ifc_type": "IfcColumn",
+      "aabb_min": [
+        0.76,
+        -0.21,
+        0.0
+      ],
+      "aabb_max": [
+        0.8,
+        -0.17,
+        0.64
+      ],
+      "dimensions": [
+        0.04,
+        0.04,
+        0.64
+      ],
+      "center": [
+        0.78,
+        -0.19,
+        0.32
+      ],
+      "group": "grp_6",
+      "removal_rank": 6
+    },
+    {
+      "name": "C_SW_S0",
+      "guid": "2LFXzuHpzPMOimTnZvwUuh",
+      "source_type": "Column",
+      "ifc_type": "IfcColumn",
+      "aabb_min": [
+        -1.36,
+        -1.14,
+        0.0
+      ],
+      "aabb_max": [
+        -1.32,
+        -1.1,
+        0.64
+      ],
+      "dimensions": [
+        0.04,
+        0.04,
+        0.64
+      ],
+      "center": [
+        -1.34,
+        -1.12,
+        0.32
+      ],
+      "group": "grp_6",
+      "removal_rank": 6
+    },
+    {
+      "name": "C_SW_N1",
+      "guid": "2N1u$slx5TdPI3muKPbqIA",
+      "source_type": "Column",
+      "ifc_type": "IfcColumn",
+      "aabb_min": [
+        -0.8,
+        -0.76,
+        0.0
+      ],
+      "aabb_max": [
+        -0.76,
+        -0.72,
+        0.64
+      ],
+      "dimensions": [
+        0.04,
+        0.04,
+        0.64
+      ],
+      "center": [
+        -0.78,
+        -0.74,
+        0.32
+      ],
+      "group": "grp_6",
+      "removal_rank": 6
+    },
+    {
+      "name": "C_NE_N1",
+      "guid": "2S$_midv1LYerN0B4dLROT",
+      "source_type": "Column",
+      "ifc_type": "IfcColumn",
+      "aabb_min": [
+        1.32,
+        1.1,
+        0.0
+      ],
+      "aabb_max": [
+        1.36,
+        1.14,
+        0.64
+      ],
+      "dimensions": [
+        0.04,
+        0.04,
+        0.64
+      ],
+      "center": [
+        1.34,
+        1.12,
+        0.32
+      ],
+      "group": "grp_6",
+      "removal_rank": 6
+    },
+    {
+      "name": "C_SE_S0",
+      "guid": "2TUGuTxBfIZP7YeV7B7zCC",
+      "source_type": "Column",
+      "ifc_type": "IfcColumn",
+      "aabb_min": [
+        0.76,
+        -1.14,
+        0.0
+      ],
+      "aabb_max": [
+        0.8,
+        -1.1,
+        0.64
+      ],
+      "dimensions": [
+        0.04,
+        0.04,
+        0.64
+      ],
+      "center": [
+        0.78,
+        -1.12,
+        0.32
+      ],
+      "group": "grp_6",
+      "removal_rank": 6
+    },
+    {
+      "name": "C_NW_N0",
+      "guid": "2VaFBYPIjT6vKDi2MlhcKh",
+      "source_type": "Column",
+      "ifc_type": "IfcColumn",
+      "aabb_min": [
+        -1.36,
+        1.1,
+        0.0
+      ],
+      "aabb_max": [
+        -1.32,
+        1.14,
+        0.64
+      ],
+      "dimensions": [
+        0.04,
+        0.04,
+        0.64
+      ],
+      "center": [
+        -1.34,
+        1.12,
+        0.32
+      ],
+      "group": "grp_6",
+      "removal_rank": 6
+    },
+    {
+      "name": "C_NC_N0",
+      "guid": "2fEQYZnALVaPQ7s54SS8mr",
+      "source_type": "Column",
+      "ifc_type": "IfcColumn",
+      "aabb_min": [
+        -0.3,
+        1.1,
+        0.0
+      ],
+      "aabb_max": [
+        -0.26,
+        1.14,
+        0.64
+      ],
+      "dimensions": [
+        0.04,
+        0.04,
+        0.64
+      ],
+      "center": [
+        -0.28,
+        1.12,
+        0.32
+      ],
+      "group": "grp_2",
+      "removal_rank": 2
+    },
+    {
+      "name": "C_SW_S1",
+      "guid": "2jMXg7M4TGpAY5tB5O$fUz",
+      "source_type": "Column",
+      "ifc_type": "IfcColumn",
+      "aabb_min": [
+        -0.8,
+        -1.14,
+        0.0
+      ],
+      "aabb_max": [
+        -0.76,
+        -1.1,
+        0.64
+      ],
+      "dimensions": [
+        0.04,
+        0.04,
+        0.64
+      ],
+      "center": [
+        -0.78,
+        -1.12,
+        0.32
+      ],
+      "group": "grp_6",
+      "removal_rank": 6
+    },
+    {
+      "name": "C_SC_N0",
+      "guid": "2pykjjckbNivZukA4ZSkJm",
+      "source_type": "Column",
+      "ifc_type": "IfcColumn",
+      "aabb_min": [
+        -0.3,
+        -0.76,
+        0.0
+      ],
+      "aabb_max": [
+        -0.26,
+        -0.72,
+        0.64
+      ],
+      "dimensions": [
+        0.04,
+        0.04,
+        0.64
+      ],
+      "center": [
+        -0.28,
+        -0.74,
+        0.32
+      ],
+      "group": "grp_6",
+      "removal_rank": 6
+    },
+    {
+      "name": "C_NE_S1",
+      "guid": "35navF_PnLwRa0M5ybL7C4",
+      "source_type": "Column",
+      "ifc_type": "IfcColumn",
+      "aabb_min": [
+        1.32,
+        0.72,
+        0.0
+      ],
+      "aabb_max": [
+        1.36,
+        0.76,
+        0.64
+      ],
+      "dimensions": [
+        0.04,
+        0.04,
+        0.64
+      ],
+      "center": [
+        1.34,
+        0.74,
+        0.32
+      ],
+      "group": "grp_6",
+      "removal_rank": 6
+    },
+    {
+      "name": "C_SC_N1",
+      "guid": "36JDAULuHSXghJl_JFfA0$",
+      "source_type": "Column",
+      "ifc_type": "IfcColumn",
+      "aabb_min": [
+        0.26,
+        -0.76,
+        0.0
+      ],
+      "aabb_max": [
+        0.3,
+        -0.72,
+        0.64
+      ],
+      "dimensions": [
+        0.04,
+        0.04,
+        0.64
+      ],
+      "center": [
+        0.28,
+        -0.74,
+        0.32
+      ],
+      "group": "grp_6",
+      "removal_rank": 6
+    },
+    {
+      "name": "C_MC_S1",
+      "guid": "3PY_7ifkbUY8jScooPJgqP",
+      "source_type": "Column",
+      "ifc_type": "IfcColumn",
+      "aabb_min": [
+        0.26,
+        -0.21,
+        0.0
+      ],
+      "aabb_max": [
+        0.3,
+        -0.17,
+        0.64
+      ],
+      "dimensions": [
+        0.04,
+        0.04,
+        0.64
+      ],
+      "center": [
+        0.28,
+        -0.19,
+        0.32
+      ],
+      "group": "grp_6",
+      "removal_rank": 6
+    },
+    {
+      "name": "C_MC_N0",
+      "guid": "3QA5sMauXP_eKZEnXYo$ff",
+      "source_type": "Column",
+      "ifc_type": "IfcColumn",
+      "aabb_min": [
+        -0.3,
+        0.17,
+        0.0
+      ],
+      "aabb_max": [
+        -0.26,
+        0.21,
+        0.64
+      ],
+      "dimensions": [
+        0.04,
+        0.04,
+        0.64
+      ],
+      "center": [
+        -0.28,
+        0.19,
+        0.32
+      ],
+      "group": "grp_6",
+      "removal_rank": 6
+    },
+    {
+      "name": "C_MW_N0",
+      "guid": "3XA$L9fOjO7xANLXnSXRTp",
+      "source_type": "Column",
+      "ifc_type": "IfcColumn",
+      "aabb_min": [
+        -1.36,
+        0.17,
+        0.0
+      ],
+      "aabb_max": [
+        -1.32,
+        0.21,
+        0.64
+      ],
+      "dimensions": [
+        0.04,
+        0.04,
+        0.64
+      ],
+      "center": [
+        -1.34,
+        0.19,
+        0.32
+      ],
+      "group": "grp_6",
+      "removal_rank": 6
+    },
+    {
+      "name": "C_SE_N1",
+      "guid": "3ZHV42qezGQx3DTjpLWd5H",
+      "source_type": "Column",
+      "ifc_type": "IfcColumn",
+      "aabb_min": [
+        1.32,
+        -0.76,
+        0.0
+      ],
+      "aabb_max": [
+        1.36,
+        -0.72,
+        0.64
+      ],
+      "dimensions": [
+        0.04,
+        0.04,
+        0.64
+      ],
+      "center": [
+        1.34,
+        -0.74,
+        0.32
+      ],
+      "group": "grp_6",
+      "removal_rank": 6
+    },
+    {
+      "name": "C_NC_N1",
+      "guid": "3_tFfcztTRv8bx9D6yWn6b",
+      "source_type": "Column",
+      "ifc_type": "IfcColumn",
+      "aabb_min": [
+        0.26,
+        1.1,
+        0.0
+      ],
+      "aabb_max": [
+        0.3,
+        1.14,
+        0.64
+      ],
+      "dimensions": [
+        0.04,
+        0.04,
+        0.64
+      ],
+      "center": [
+        0.28,
+        1.12,
+        0.32
+      ],
+      "group": "grp_2",
+      "removal_rank": 2
+    },
+    {
+      "name": "C_SC_S0",
+      "guid": "3nRhnF_fzMkgZek4FeoSMS",
+      "source_type": "Column",
+      "ifc_type": "IfcColumn",
+      "aabb_min": [
+        -0.3,
+        -1.14,
+        0.0
+      ],
+      "aabb_max": [
+        -0.26,
+        -1.1,
+        0.64
+      ],
+      "dimensions": [
+        0.04,
+        0.04,
+        0.64
+      ],
+      "center": [
+        -0.28,
+        -1.12,
+        0.32
+      ],
+      "group": "grp_6",
+      "removal_rank": 6
+    },
+    {
+      "name": "C_SC_S1",
+      "guid": "3vzNyxJUzQ4OSBC$FdV4xr",
+      "source_type": "Column",
+      "ifc_type": "IfcColumn",
+      "aabb_min": [
+        0.26,
+        -1.14,
+        0.0
+      ],
+      "aabb_max": [
+        0.3,
+        -1.1,
+        0.64
+      ],
+      "dimensions": [
+        0.04,
+        0.04,
+        0.64
+      ],
+      "center": [
+        0.28,
+        -1.12,
+        0.32
+      ],
+      "group": "grp_6",
+      "removal_rank": 6
+    },
+    {
+      "name": "J_MC_0",
+      "guid": "0Dc9Rb_E1Tgfwl0RYy7WIp",
+      "source_type": "Joist",
+      "ifc_type": "IfcMember",
+      "aabb_min": [
+        -0.23,
+        -0.21,
+        0.67
+      ],
+      "aabb_max": [
+        -0.19,
+        0.21,
+        0.7
+      ],
+      "dimensions": [
+        0.04,
+        0.42,
+        0.03
+      ],
+      "center": [
+        -0.21,
+        0.0,
+        0.685
+      ],
+      "group": "grp_4",
+      "removal_rank": 4
+    },
+    {
+      "name": "J_SW_2",
+      "guid": "0xs_WfjiTOPRj$AJimGDlp",
+      "source_type": "Joist",
+      "ifc_type": "IfcMember",
+      "aabb_min": [
+        -1.01,
+        -1.14,
+        0.67
+      ],
+      "aabb_max": [
+        -0.97,
+        -0.72,
+        0.7
+      ],
+      "dimensions": [
+        0.04,
+        0.42,
+        0.03
+      ],
+      "center": [
+        -0.99,
+        -0.93,
+        0.685
+      ],
+      "group": "grp_4",
+      "removal_rank": 4
+    },
+    {
+      "name": "J_NC_1",
+      "guid": "15y5KnPibHYAxWtXwUi8IY",
+      "source_type": "Joist",
+      "ifc_type": "IfcMember",
+      "aabb_min": [
+        -0.09,
+        0.72,
+        0.67
+      ],
+      "aabb_max": [
+        -0.05,
+        1.14,
+        0.7
+      ],
+      "dimensions": [
+        0.04,
+        0.42,
+        0.03
+      ],
+      "center": [
+        -0.07,
+        0.93,
+        0.685
+      ],
+      "group": "grp_0",
+      "removal_rank": 0
+    },
+    {
+      "name": "J_SE_2",
+      "guid": "1DXedU4rfVWAkzaRwBC8O4",
+      "source_type": "Joist",
+      "ifc_type": "IfcMember",
+      "aabb_min": [
+        1.11,
+        -1.14,
+        0.67
+      ],
+      "aabb_max": [
+        1.15,
+        -0.72,
+        0.7
+      ],
+      "dimensions": [
+        0.04,
+        0.42,
+        0.03
+      ],
+      "center": [
+        1.13,
+        -0.93,
+        0.685
+      ],
+      "group": "grp_4",
+      "removal_rank": 4
+    },
+    {
+      "name": "J_NW_1",
+      "guid": "1IoZYpYMjTAezgqU9QNESX",
+      "source_type": "Joist",
+      "ifc_type": "IfcMember",
+      "aabb_min": [
+        -1.15,
+        0.72,
+        0.67
+      ],
+      "aabb_max": [
+        -1.11,
+        1.14,
+        0.7
+      ],
+      "dimensions": [
+        0.04,
+        0.42,
+        0.03
+      ],
+      "center": [
+        -1.13,
+        0.93,
+        0.685
+      ],
+      "group": "grp_4",
+      "removal_rank": 4
+    },
+    {
+      "name": "J_MW_1",
+      "guid": "1QO3nkfhPLGRIVpkCB0vPU",
+      "source_type": "Joist",
+      "ifc_type": "IfcMember",
+      "aabb_min": [
+        -1.15,
+        -0.21,
+        0.67
+      ],
+      "aabb_max": [
+        -1.11,
+        0.21,
+        0.7
+      ],
+      "dimensions": [
+        0.04,
+        0.42,
+        0.03
+      ],
+      "center": [
+        -1.13,
+        0.0,
+        0.685
+      ],
+      "group": "grp_4",
+      "removal_rank": 4
+    },
+    {
+      "name": "J_NE_0",
+      "guid": "1RZbcXfwfO9hza1q6gZfLf",
+      "source_type": "Joist",
+      "ifc_type": "IfcMember",
+      "aabb_min": [
+        0.83,
+        0.72,
+        0.67
+      ],
+      "aabb_max": [
+        0.87,
+        1.14,
+        0.7
+      ],
+      "dimensions": [
+        0.04,
+        0.42,
+        0.03
+      ],
+      "center": [
+        0.85,
+        0.93,
+        0.685
+      ],
+      "group": "grp_4",
+      "removal_rank": 4
+    },
+    {
+      "name": "J_SW_3",
+      "guid": "1SyRcMWIPL$h_FYwOs1Lji",
+      "source_type": "Joist",
+      "ifc_type": "IfcMember",
+      "aabb_min": [
+        -0.87,
+        -1.14,
+        0.67
+      ],
+      "aabb_max": [
+        -0.83,
+        -0.72,
+        0.7
+      ],
+      "dimensions": [
+        0.04,
+        0.42,
+        0.03
+      ],
+      "center": [
+        -0.85,
+        -0.93,
+        0.685
+      ],
+      "group": "grp_4",
+      "removal_rank": 4
+    },
+    {
+      "name": "J_MW_3",
+      "guid": "1U$FO3ogHIJOMaBWVk4uUF",
+      "source_type": "Joist",
+      "ifc_type": "IfcMember",
+      "aabb_min": [
+        -0.87,
+        -0.21,
+        0.67
+      ],
+      "aabb_max": [
+        -0.83,
+        0.21,
+        0.7
+      ],
+      "dimensions": [
+        0.04,
+        0.42,
+        0.03
+      ],
+      "center": [
+        -0.85,
+        0.0,
+        0.685
+      ],
+      "group": "grp_4",
+      "removal_rank": 4
+    },
+    {
+      "name": "J_NC_3",
+      "guid": "1WHJElw3fUuubxEkYgI6zt",
+      "source_type": "Joist",
+      "ifc_type": "IfcMember",
+      "aabb_min": [
+        0.19,
+        0.72,
+        0.67
+      ],
+      "aabb_max": [
+        0.23,
+        1.14,
+        0.7
+      ],
+      "dimensions": [
+        0.04,
+        0.42,
+        0.03
+      ],
+      "center": [
+        0.21,
+        0.93,
+        0.685
+      ],
+      "group": "grp_0",
+      "removal_rank": 0
+    },
+    {
+      "name": "J_SW_0",
+      "guid": "1YGB2wYX5KZALS8YTFeZRf",
+      "source_type": "Joist",
+      "ifc_type": "IfcMember",
+      "aabb_min": [
+        -1.29,
+        -1.14,
+        0.67
+      ],
+      "aabb_max": [
+        -1.25,
+        -0.72,
+        0.7
+      ],
+      "dimensions": [
+        0.04,
+        0.42,
+        0.03
+      ],
+      "center": [
+        -1.27,
+        -0.93,
+        0.685
+      ],
+      "group": "grp_4",
+      "removal_rank": 4
+    },
+    {
+      "name": "J_SC_1",
+      "guid": "1aAAl_XGXJBg9TVbgJpt14",
+      "source_type": "Joist",
+      "ifc_type": "IfcMember",
+      "aabb_min": [
+        -0.09,
+        -1.14,
+        0.67
+      ],
+      "aabb_max": [
+        -0.05,
+        -0.72,
+        0.7
+      ],
+      "dimensions": [
+        0.04,
+        0.42,
+        0.03
+      ],
+      "center": [
+        -0.07,
+        -0.93,
+        0.685
+      ],
+      "group": "grp_4",
+      "removal_rank": 4
+    },
+    {
+      "name": "J_NE_2",
+      "guid": "1a_nutRuvLiBgyB4ojQ6R3",
+      "source_type": "Joist",
+      "ifc_type": "IfcMember",
+      "aabb_min": [
+        1.11,
+        0.72,
+        0.67
+      ],
+      "aabb_max": [
+        1.15,
+        1.14,
+        0.7
+      ],
+      "dimensions": [
+        0.04,
+        0.42,
+        0.03
+      ],
+      "center": [
+        1.13,
+        0.93,
+        0.685
+      ],
+      "group": "grp_4",
+      "removal_rank": 4
+    },
+    {
+      "name": "J_ME_2",
+      "guid": "1g8EbrzunJL9swxSl9MTev",
+      "source_type": "Joist",
+      "ifc_type": "IfcMember",
+      "aabb_min": [
+        1.11,
+        -0.21,
+        0.67
+      ],
+      "aabb_max": [
+        1.15,
+        0.21,
+        0.7
+      ],
+      "dimensions": [
+        0.04,
+        0.42,
+        0.03
+      ],
+      "center": [
+        1.13,
+        0.0,
+        0.685
+      ],
+      "group": "grp_4",
+      "removal_rank": 4
+    },
+    {
+      "name": "J_NE_1",
+      "guid": "1jRZ_dbmfPvOztq8qc04ro",
+      "source_type": "Joist",
+      "ifc_type": "IfcMember",
+      "aabb_min": [
+        0.97,
+        0.72,
+        0.67
+      ],
+      "aabb_max": [
+        1.01,
+        1.14,
+        0.7
+      ],
+      "dimensions": [
+        0.04,
+        0.42,
+        0.03
+      ],
+      "center": [
+        0.99,
+        0.93,
+        0.685
+      ],
+      "group": "grp_4",
+      "removal_rank": 4
+    },
+    {
+      "name": "J_SC_3",
+      "guid": "1nVu8I1wjTfOYWiI6G1C8H",
+      "source_type": "Joist",
+      "ifc_type": "IfcMember",
+      "aabb_min": [
+        0.19,
+        -1.14,
+        0.67
+      ],
+      "aabb_max": [
+        0.23,
+        -0.72,
+        0.7
+      ],
+      "dimensions": [
+        0.04,
+        0.42,
+        0.03
+      ],
+      "center": [
+        0.21,
+        -0.93,
+        0.685
+      ],
+      "group": "grp_4",
+      "removal_rank": 4
+    },
+    {
+      "name": "J_SE_1",
+      "guid": "1qowIaK11VPxS3_9aEuHfI",
+      "source_type": "Joist",
+      "ifc_type": "IfcMember",
+      "aabb_min": [
+        0.97,
+        -1.14,
+        0.67
+      ],
+      "aabb_max": [
+        1.01,
+        -0.72,
+        0.7
+      ],
+      "dimensions": [
+        0.04,
+        0.42,
+        0.03
+      ],
+      "center": [
+        0.99,
+        -0.93,
+        0.685
+      ],
+      "group": "grp_4",
+      "removal_rank": 4
+    },
+    {
+      "name": "J_MC_1",
+      "guid": "1r_DShOzHRMg13Vs0A3E0K",
+      "source_type": "Joist",
+      "ifc_type": "IfcMember",
+      "aabb_min": [
+        -0.09,
+        -0.21,
+        0.67
+      ],
+      "aabb_max": [
+        -0.05,
+        0.21,
+        0.7
+      ],
+      "dimensions": [
+        0.04,
+        0.42,
+        0.03
+      ],
+      "center": [
+        -0.07,
+        0.0,
+        0.685
+      ],
+      "group": "grp_4",
+      "removal_rank": 4
+    },
+    {
+      "name": "J_NW_3",
+      "guid": "1w20Phgb9Ml8k3dJa6Ro8n",
+      "source_type": "Joist",
+      "ifc_type": "IfcMember",
+      "aabb_min": [
+        -0.87,
+        0.72,
+        0.67
+      ],
+      "aabb_max": [
+        -0.83,
+        1.14,
+        0.7
+      ],
+      "dimensions": [
+        0.04,
+        0.42,
+        0.03
+      ],
+      "center": [
+        -0.85,
+        0.93,
+        0.685
+      ],
+      "group": "grp_4",
+      "removal_rank": 4
+    },
+    {
+      "name": "J_MW_0",
+      "guid": "1xc9AXnbvRX9ZZwG_sv1jX",
+      "source_type": "Joist",
+      "ifc_type": "IfcMember",
+      "aabb_min": [
+        -1.29,
+        -0.21,
+        0.67
+      ],
+      "aabb_max": [
+        -1.25,
+        0.21,
+        0.7
+      ],
+      "dimensions": [
+        0.04,
+        0.42,
+        0.03
+      ],
+      "center": [
+        -1.27,
+        0.0,
+        0.685
+      ],
+      "group": "grp_4",
+      "removal_rank": 4
+    },
+    {
+      "name": "J_SE_3",
+      "guid": "21pPFrMdvQnv7s$KY$UibL",
+      "source_type": "Joist",
+      "ifc_type": "IfcMember",
+      "aabb_min": [
+        1.25,
+        -1.14,
+        0.67
+      ],
+      "aabb_max": [
+        1.29,
+        -0.72,
+        0.7
+      ],
+      "dimensions": [
+        0.04,
+        0.42,
+        0.03
+      ],
+      "center": [
+        1.27,
+        -0.93,
+        0.685
+      ],
+      "group": "grp_4",
+      "removal_rank": 4
+    },
+    {
+      "name": "J_NE_3",
+      "guid": "22CUPxsp5VmxkJ$d0nb_Mx",
+      "source_type": "Joist",
+      "ifc_type": "IfcMember",
+      "aabb_min": [
+        1.25,
+        0.72,
+        0.67
+      ],
+      "aabb_max": [
+        1.29,
+        1.14,
+        0.7
+      ],
+      "dimensions": [
+        0.04,
+        0.42,
+        0.03
+      ],
+      "center": [
+        1.27,
+        0.93,
+        0.685
+      ],
+      "group": "grp_4",
+      "removal_rank": 4
+    },
+    {
+      "name": "J_MC_3",
+      "guid": "24tizpFBTQN8eMBJ86MSIk",
+      "source_type": "Joist",
+      "ifc_type": "IfcMember",
+      "aabb_min": [
+        0.19,
+        -0.21,
+        0.67
+      ],
+      "aabb_max": [
+        0.23,
+        0.21,
+        0.7
+      ],
+      "dimensions": [
+        0.04,
+        0.42,
+        0.03
+      ],
+      "center": [
+        0.21,
+        0.0,
+        0.685
+      ],
+      "group": "grp_4",
+      "removal_rank": 4
+    },
+    {
+      "name": "J_MW_2",
+      "guid": "264CHRQ_9PlBmDcIhdfc5F",
+      "source_type": "Joist",
+      "ifc_type": "IfcMember",
+      "aabb_min": [
+        -1.01,
+        -0.21,
+        0.67
+      ],
+      "aabb_max": [
+        -0.97,
+        0.21,
+        0.7
+      ],
+      "dimensions": [
+        0.04,
+        0.42,
+        0.03
+      ],
+      "center": [
+        -0.99,
+        0.0,
+        0.685
+      ],
+      "group": "grp_4",
+      "removal_rank": 4
+    },
+    {
+      "name": "J_SE_0",
+      "guid": "2C$OOEnOrQ5wQ97DBR3_Fq",
+      "source_type": "Joist",
+      "ifc_type": "IfcMember",
+      "aabb_min": [
+        0.83,
+        -1.14,
+        0.67
+      ],
+      "aabb_max": [
+        0.87,
+        -0.72,
+        0.7
+      ],
+      "dimensions": [
+        0.04,
+        0.42,
+        0.03
+      ],
+      "center": [
+        0.85,
+        -0.93,
+        0.685
+      ],
+      "group": "grp_4",
+      "removal_rank": 4
+    },
+    {
+      "name": "J_SC_0",
+      "guid": "2Cp9qwyCbVZeRpzmkNCKwM",
+      "source_type": "Joist",
+      "ifc_type": "IfcMember",
+      "aabb_min": [
+        -0.23,
+        -1.14,
+        0.67
+      ],
+      "aabb_max": [
+        -0.19,
+        -0.72,
+        0.7
+      ],
+      "dimensions": [
+        0.04,
+        0.42,
+        0.03
+      ],
+      "center": [
+        -0.21,
+        -0.93,
+        0.685
+      ],
+      "group": "grp_4",
+      "removal_rank": 4
+    },
+    {
+      "name": "J_ME_1",
+      "guid": "2OflnccLzUBh00rdZhWeaS",
+      "source_type": "Joist",
+      "ifc_type": "IfcMember",
+      "aabb_min": [
+        0.97,
+        -0.21,
+        0.67
+      ],
+      "aabb_max": [
+        1.01,
+        0.21,
+        0.7
+      ],
+      "dimensions": [
+        0.04,
+        0.42,
+        0.03
+      ],
+      "center": [
+        0.99,
+        0.0,
+        0.685
+      ],
+      "group": "grp_4",
+      "removal_rank": 4
+    },
+    {
+      "name": "J_NW_2",
+      "guid": "2eZdDZpTrI09Ov5mP2DpMl",
+      "source_type": "Joist",
+      "ifc_type": "IfcMember",
+      "aabb_min": [
+        -1.01,
+        0.72,
+        0.67
+      ],
+      "aabb_max": [
+        -0.97,
+        1.14,
+        0.7
+      ],
+      "dimensions": [
+        0.04,
+        0.42,
+        0.03
+      ],
+      "center": [
+        -0.99,
+        0.93,
+        0.685
+      ],
+      "group": "grp_4",
+      "removal_rank": 4
+    },
+    {
+      "name": "J_MC_2",
+      "guid": "2sKJxOy9fM4AsMsexwNUeg",
+      "source_type": "Joist",
+      "ifc_type": "IfcMember",
+      "aabb_min": [
+        0.05,
+        -0.21,
+        0.67
+      ],
+      "aabb_max": [
+        0.09,
+        0.21,
+        0.7
+      ],
+      "dimensions": [
+        0.04,
+        0.42,
+        0.03
+      ],
+      "center": [
+        0.07,
+        0.0,
+        0.685
+      ],
+      "group": "grp_3",
+      "removal_rank": 3
+    },
+    {
+      "name": "J_SW_1",
+      "guid": "2wYydueaDKY8EGRKSjjell",
+      "source_type": "Joist",
+      "ifc_type": "IfcMember",
+      "aabb_min": [
+        -1.15,
+        -1.14,
+        0.67
+      ],
+      "aabb_max": [
+        -1.11,
+        -0.72,
+        0.7
+      ],
+      "dimensions": [
+        0.04,
+        0.42,
+        0.03
+      ],
+      "center": [
+        -1.13,
+        -0.93,
+        0.685
+      ],
+      "group": "grp_4",
+      "removal_rank": 4
+    },
+    {
+      "name": "J_SC_2",
+      "guid": "2yMdho31XPKQdlY4gV4yXU",
+      "source_type": "Joist",
+      "ifc_type": "IfcMember",
+      "aabb_min": [
+        0.05,
+        -1.14,
+        0.67
+      ],
+      "aabb_max": [
+        0.09,
+        -0.72,
+        0.7
+      ],
+      "dimensions": [
+        0.04,
+        0.42,
+        0.03
+      ],
+      "center": [
+        0.07,
+        -0.93,
+        0.685
+      ],
+      "group": "grp_4",
+      "removal_rank": 4
+    },
+    {
+      "name": "J_ME_3",
+      "guid": "37NkjDHCbIb8y808Q2zdoC",
+      "source_type": "Joist",
+      "ifc_type": "IfcMember",
+      "aabb_min": [
+        1.25,
+        -0.21,
+        0.67
+      ],
+      "aabb_max": [
+        1.29,
+        0.21,
+        0.7
+      ],
+      "dimensions": [
+        0.04,
+        0.42,
+        0.03
+      ],
+      "center": [
+        1.27,
+        0.0,
+        0.685
+      ],
+      "group": "grp_4",
+      "removal_rank": 4
+    },
+    {
+      "name": "J_NW_0",
+      "guid": "3KvTAJ8HLRdxPH2sB5Xc15",
+      "source_type": "Joist",
+      "ifc_type": "IfcMember",
+      "aabb_min": [
+        -1.29,
+        0.72,
+        0.67
+      ],
+      "aabb_max": [
+        -1.25,
+        1.14,
+        0.7
+      ],
+      "dimensions": [
+        0.04,
+        0.42,
+        0.03
+      ],
+      "center": [
+        -1.27,
+        0.93,
+        0.685
+      ],
+      "group": "grp_4",
+      "removal_rank": 4
+    },
+    {
+      "name": "J_ME_0",
+      "guid": "3afjdQ6cjH9gnYbmiC55Zp",
+      "source_type": "Joist",
+      "ifc_type": "IfcMember",
+      "aabb_min": [
+        0.83,
+        -0.21,
+        0.67
+      ],
+      "aabb_max": [
+        0.87,
+        0.21,
+        0.7
+      ],
+      "dimensions": [
+        0.04,
+        0.42,
+        0.03
+      ],
+      "center": [
+        0.85,
+        0.0,
+        0.685
+      ],
+      "group": "grp_4",
+      "removal_rank": 4
+    },
+    {
+      "name": "J_NC_2",
+      "guid": "3cFx0b6r5NGvHmOj_q3hMv",
+      "source_type": "Joist",
+      "ifc_type": "IfcMember",
+      "aabb_min": [
+        0.05,
+        0.72,
+        0.67
+      ],
+      "aabb_max": [
+        0.09,
+        1.14,
+        0.7
+      ],
+      "dimensions": [
+        0.04,
+        0.42,
+        0.03
+      ],
+      "center": [
+        0.07,
+        0.93,
+        0.685
+      ],
+      "group": "grp_0",
+      "removal_rank": 0
+    },
+    {
+      "name": "J_NC_0",
+      "guid": "3pX_UX1dvIhfmU47WAdsc4",
+      "source_type": "Joist",
+      "ifc_type": "IfcMember",
+      "aabb_min": [
+        -0.23,
+        0.72,
+        0.67
+      ],
+      "aabb_max": [
+        -0.19,
+        1.14,
+        0.7
+      ],
+      "dimensions": [
+        0.04,
+        0.42,
+        0.03
+      ],
+      "center": [
+        -0.21,
+        0.93,
+        0.685
+      ],
+      "group": "grp_0",
+      "removal_rank": 0
+    }
+  ],
+  "group_order": [
+    "grp_0",
+    "grp_1",
+    "grp_2",
+    "grp_3",
+    "grp_4",
+    "grp_5",
+    "grp_6"
+  ],
+  "connections": [
+    {
+      "a": "0Bk1Gd_KfMQemgcAr7YMpm",
+      "b": "1HpLME7U1ThxqEjcF8AjL3",
+      "above": "0Bk1Gd_KfMQemgcAr7YMpm",
+      "below": "1HpLME7U1ThxqEjcF8AjL3",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "0Bk1Gd_KfMQemgcAr7YMpm",
+      "b": "1OvQYm3jbLIhP0nHGZvNuu",
+      "above": "0Bk1Gd_KfMQemgcAr7YMpm",
+      "below": "1OvQYm3jbLIhP0nHGZvNuu",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "0Bk1Gd_KfMQemgcAr7YMpm",
+      "b": "1IoZYpYMjTAezgqU9QNESX",
+      "above": "1IoZYpYMjTAezgqU9QNESX",
+      "below": "0Bk1Gd_KfMQemgcAr7YMpm",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "0Bk1Gd_KfMQemgcAr7YMpm",
+      "b": "1w20Phgb9Ml8k3dJa6Ro8n",
+      "above": "1w20Phgb9Ml8k3dJa6Ro8n",
+      "below": "0Bk1Gd_KfMQemgcAr7YMpm",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "0Bk1Gd_KfMQemgcAr7YMpm",
+      "b": "2eZdDZpTrI09Ov5mP2DpMl",
+      "above": "2eZdDZpTrI09Ov5mP2DpMl",
+      "below": "0Bk1Gd_KfMQemgcAr7YMpm",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "0Bk1Gd_KfMQemgcAr7YMpm",
+      "b": "3KvTAJ8HLRdxPH2sB5Xc15",
+      "above": "3KvTAJ8HLRdxPH2sB5Xc15",
+      "below": "0Bk1Gd_KfMQemgcAr7YMpm",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "0TylBitkDH2BjUVQ8SwPdH",
+      "b": "19THYw0aXHYh02E1BVuFr1",
+      "above": "0TylBitkDH2BjUVQ8SwPdH",
+      "below": "19THYw0aXHYh02E1BVuFr1",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "0TylBitkDH2BjUVQ8SwPdH",
+      "b": "2VaFBYPIjT6vKDi2MlhcKh",
+      "above": "0TylBitkDH2BjUVQ8SwPdH",
+      "below": "2VaFBYPIjT6vKDi2MlhcKh",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "0TylBitkDH2BjUVQ8SwPdH",
+      "b": "1IoZYpYMjTAezgqU9QNESX",
+      "above": "1IoZYpYMjTAezgqU9QNESX",
+      "below": "0TylBitkDH2BjUVQ8SwPdH",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "0TylBitkDH2BjUVQ8SwPdH",
+      "b": "1w20Phgb9Ml8k3dJa6Ro8n",
+      "above": "1w20Phgb9Ml8k3dJa6Ro8n",
+      "below": "0TylBitkDH2BjUVQ8SwPdH",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "0TylBitkDH2BjUVQ8SwPdH",
+      "b": "2eZdDZpTrI09Ov5mP2DpMl",
+      "above": "2eZdDZpTrI09Ov5mP2DpMl",
+      "below": "0TylBitkDH2BjUVQ8SwPdH",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "0TylBitkDH2BjUVQ8SwPdH",
+      "b": "3KvTAJ8HLRdxPH2sB5Xc15",
+      "above": "3KvTAJ8HLRdxPH2sB5Xc15",
+      "below": "0TylBitkDH2BjUVQ8SwPdH",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "0mDoAVx2bRwABYYeOj5mXE",
+      "b": "1Pkxu$PNvUR9AgPgx6or0L",
+      "above": "0mDoAVx2bRwABYYeOj5mXE",
+      "below": "1Pkxu$PNvUR9AgPgx6or0L",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "0mDoAVx2bRwABYYeOj5mXE",
+      "b": "1gxM6fi3rPgR_J4e4xf02M",
+      "above": "0mDoAVx2bRwABYYeOj5mXE",
+      "below": "1gxM6fi3rPgR_J4e4xf02M",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "0mDoAVx2bRwABYYeOj5mXE",
+      "b": "15y5KnPibHYAxWtXwUi8IY",
+      "above": "15y5KnPibHYAxWtXwUi8IY",
+      "below": "0mDoAVx2bRwABYYeOj5mXE",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "0mDoAVx2bRwABYYeOj5mXE",
+      "b": "1WHJElw3fUuubxEkYgI6zt",
+      "above": "1WHJElw3fUuubxEkYgI6zt",
+      "below": "0mDoAVx2bRwABYYeOj5mXE",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "0mDoAVx2bRwABYYeOj5mXE",
+      "b": "3cFx0b6r5NGvHmOj_q3hMv",
+      "above": "3cFx0b6r5NGvHmOj_q3hMv",
+      "below": "0mDoAVx2bRwABYYeOj5mXE",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "0mDoAVx2bRwABYYeOj5mXE",
+      "b": "3pX_UX1dvIhfmU47WAdsc4",
+      "above": "3pX_UX1dvIhfmU47WAdsc4",
+      "below": "0mDoAVx2bRwABYYeOj5mXE",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "0p5byle9rNfRvOiQo6fEPn",
+      "b": "0NBXw1Mt1KWB0Yynq5A87X",
+      "above": "0p5byle9rNfRvOiQo6fEPn",
+      "below": "0NBXw1Mt1KWB0Yynq5A87X",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "0p5byle9rNfRvOiQo6fEPn",
+      "b": "1CIro2XV9T2wK2p8N3oo9x",
+      "above": "0p5byle9rNfRvOiQo6fEPn",
+      "below": "1CIro2XV9T2wK2p8N3oo9x",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "0p5byle9rNfRvOiQo6fEPn",
+      "b": "1QO3nkfhPLGRIVpkCB0vPU",
+      "above": "1QO3nkfhPLGRIVpkCB0vPU",
+      "below": "0p5byle9rNfRvOiQo6fEPn",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "0p5byle9rNfRvOiQo6fEPn",
+      "b": "1U$FO3ogHIJOMaBWVk4uUF",
+      "above": "1U$FO3ogHIJOMaBWVk4uUF",
+      "below": "0p5byle9rNfRvOiQo6fEPn",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "0p5byle9rNfRvOiQo6fEPn",
+      "b": "1xc9AXnbvRX9ZZwG_sv1jX",
+      "above": "1xc9AXnbvRX9ZZwG_sv1jX",
+      "below": "0p5byle9rNfRvOiQo6fEPn",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "0p5byle9rNfRvOiQo6fEPn",
+      "b": "264CHRQ_9PlBmDcIhdfc5F",
+      "above": "264CHRQ_9PlBmDcIhdfc5F",
+      "below": "0p5byle9rNfRvOiQo6fEPn",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "0xsffxPW5KiAxXmnrGK5NV",
+      "b": "0mGE3rR1rJ$P$lqWyXLbGn",
+      "above": "0xsffxPW5KiAxXmnrGK5NV",
+      "below": "0mGE3rR1rJ$P$lqWyXLbGn",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "0xsffxPW5KiAxXmnrGK5NV",
+      "b": "2S$_midv1LYerN0B4dLROT",
+      "above": "0xsffxPW5KiAxXmnrGK5NV",
+      "below": "2S$_midv1LYerN0B4dLROT",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "0xsffxPW5KiAxXmnrGK5NV",
+      "b": "1RZbcXfwfO9hza1q6gZfLf",
+      "above": "1RZbcXfwfO9hza1q6gZfLf",
+      "below": "0xsffxPW5KiAxXmnrGK5NV",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "0xsffxPW5KiAxXmnrGK5NV",
+      "b": "1a_nutRuvLiBgyB4ojQ6R3",
+      "above": "1a_nutRuvLiBgyB4ojQ6R3",
+      "below": "0xsffxPW5KiAxXmnrGK5NV",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "0xsffxPW5KiAxXmnrGK5NV",
+      "b": "1jRZ_dbmfPvOztq8qc04ro",
+      "above": "1jRZ_dbmfPvOztq8qc04ro",
+      "below": "0xsffxPW5KiAxXmnrGK5NV",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "0xsffxPW5KiAxXmnrGK5NV",
+      "b": "22CUPxsp5VmxkJ$d0nb_Mx",
+      "above": "22CUPxsp5VmxkJ$d0nb_Mx",
+      "below": "0xsffxPW5KiAxXmnrGK5NV",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "1DHvzl59bG68Ous0KooL9O",
+      "b": "3nRhnF_fzMkgZek4FeoSMS",
+      "above": "1DHvzl59bG68Ous0KooL9O",
+      "below": "3nRhnF_fzMkgZek4FeoSMS",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "1DHvzl59bG68Ous0KooL9O",
+      "b": "3vzNyxJUzQ4OSBC$FdV4xr",
+      "above": "1DHvzl59bG68Ous0KooL9O",
+      "below": "3vzNyxJUzQ4OSBC$FdV4xr",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "1DHvzl59bG68Ous0KooL9O",
+      "b": "1aAAl_XGXJBg9TVbgJpt14",
+      "above": "1aAAl_XGXJBg9TVbgJpt14",
+      "below": "1DHvzl59bG68Ous0KooL9O",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "1DHvzl59bG68Ous0KooL9O",
+      "b": "1nVu8I1wjTfOYWiI6G1C8H",
+      "above": "1nVu8I1wjTfOYWiI6G1C8H",
+      "below": "1DHvzl59bG68Ous0KooL9O",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "1DHvzl59bG68Ous0KooL9O",
+      "b": "2Cp9qwyCbVZeRpzmkNCKwM",
+      "above": "2Cp9qwyCbVZeRpzmkNCKwM",
+      "below": "1DHvzl59bG68Ous0KooL9O",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "1DHvzl59bG68Ous0KooL9O",
+      "b": "2yMdho31XPKQdlY4gV4yXU",
+      "above": "2yMdho31XPKQdlY4gV4yXU",
+      "below": "1DHvzl59bG68Ous0KooL9O",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "1GSSvGmpHRMhGPSqM4RJzm",
+      "b": "2$HzKKH$bNgevoI9aan6HM",
+      "above": "1GSSvGmpHRMhGPSqM4RJzm",
+      "below": "2$HzKKH$bNgevoI9aan6HM",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "1GSSvGmpHRMhGPSqM4RJzm",
+      "b": "3ZHV42qezGQx3DTjpLWd5H",
+      "above": "1GSSvGmpHRMhGPSqM4RJzm",
+      "below": "3ZHV42qezGQx3DTjpLWd5H",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "1GSSvGmpHRMhGPSqM4RJzm",
+      "b": "1DXedU4rfVWAkzaRwBC8O4",
+      "above": "1DXedU4rfVWAkzaRwBC8O4",
+      "below": "1GSSvGmpHRMhGPSqM4RJzm",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "1GSSvGmpHRMhGPSqM4RJzm",
+      "b": "1qowIaK11VPxS3_9aEuHfI",
+      "above": "1qowIaK11VPxS3_9aEuHfI",
+      "below": "1GSSvGmpHRMhGPSqM4RJzm",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "1GSSvGmpHRMhGPSqM4RJzm",
+      "b": "21pPFrMdvQnv7s$KY$UibL",
+      "above": "21pPFrMdvQnv7s$KY$UibL",
+      "below": "1GSSvGmpHRMhGPSqM4RJzm",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "1GSSvGmpHRMhGPSqM4RJzm",
+      "b": "2C$OOEnOrQ5wQ97DBR3_Fq",
+      "above": "2C$OOEnOrQ5wQ97DBR3_Fq",
+      "below": "1GSSvGmpHRMhGPSqM4RJzm",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "1X5bBEYPHRw9Vz6$Js9oFl",
+      "b": "0kJPDdaczLDuoa_RcCMig8",
+      "above": "1X5bBEYPHRw9Vz6$Js9oFl",
+      "below": "0kJPDdaczLDuoa_RcCMig8",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "1X5bBEYPHRw9Vz6$Js9oFl",
+      "b": "28PP5Jx8vNRAAWtNV3T2D0",
+      "above": "1X5bBEYPHRw9Vz6$Js9oFl",
+      "below": "28PP5Jx8vNRAAWtNV3T2D0",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "1X5bBEYPHRw9Vz6$Js9oFl",
+      "b": "1g8EbrzunJL9swxSl9MTev",
+      "above": "1g8EbrzunJL9swxSl9MTev",
+      "below": "1X5bBEYPHRw9Vz6$Js9oFl",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "1X5bBEYPHRw9Vz6$Js9oFl",
+      "b": "2OflnccLzUBh00rdZhWeaS",
+      "above": "2OflnccLzUBh00rdZhWeaS",
+      "below": "1X5bBEYPHRw9Vz6$Js9oFl",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "1X5bBEYPHRw9Vz6$Js9oFl",
+      "b": "37NkjDHCbIb8y808Q2zdoC",
+      "above": "37NkjDHCbIb8y808Q2zdoC",
+      "below": "1X5bBEYPHRw9Vz6$Js9oFl",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "1X5bBEYPHRw9Vz6$Js9oFl",
+      "b": "3afjdQ6cjH9gnYbmiC55Zp",
+      "above": "3afjdQ6cjH9gnYbmiC55Zp",
+      "below": "1X5bBEYPHRw9Vz6$Js9oFl",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "252b2gSv1H3vLVQXxq$Zg6",
+      "b": "1dJpHq3t1PT82GwiXNsoAZ",
+      "above": "252b2gSv1H3vLVQXxq$Zg6",
+      "below": "1dJpHq3t1PT82GwiXNsoAZ",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "252b2gSv1H3vLVQXxq$Zg6",
+      "b": "2TUGuTxBfIZP7YeV7B7zCC",
+      "above": "252b2gSv1H3vLVQXxq$Zg6",
+      "below": "2TUGuTxBfIZP7YeV7B7zCC",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "252b2gSv1H3vLVQXxq$Zg6",
+      "b": "1DXedU4rfVWAkzaRwBC8O4",
+      "above": "1DXedU4rfVWAkzaRwBC8O4",
+      "below": "252b2gSv1H3vLVQXxq$Zg6",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "252b2gSv1H3vLVQXxq$Zg6",
+      "b": "1qowIaK11VPxS3_9aEuHfI",
+      "above": "1qowIaK11VPxS3_9aEuHfI",
+      "below": "252b2gSv1H3vLVQXxq$Zg6",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "252b2gSv1H3vLVQXxq$Zg6",
+      "b": "21pPFrMdvQnv7s$KY$UibL",
+      "above": "21pPFrMdvQnv7s$KY$UibL",
+      "below": "252b2gSv1H3vLVQXxq$Zg6",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "252b2gSv1H3vLVQXxq$Zg6",
+      "b": "2C$OOEnOrQ5wQ97DBR3_Fq",
+      "above": "2C$OOEnOrQ5wQ97DBR3_Fq",
+      "below": "252b2gSv1H3vLVQXxq$Zg6",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "2OMBkDrbTH6h4O1fIj5oAC",
+      "b": "0DPTtI04rPfu5pVrV3O4fz",
+      "above": "2OMBkDrbTH6h4O1fIj5oAC",
+      "below": "0DPTtI04rPfu5pVrV3O4fz",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "2OMBkDrbTH6h4O1fIj5oAC",
+      "b": "35navF_PnLwRa0M5ybL7C4",
+      "above": "2OMBkDrbTH6h4O1fIj5oAC",
+      "below": "35navF_PnLwRa0M5ybL7C4",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "2OMBkDrbTH6h4O1fIj5oAC",
+      "b": "1RZbcXfwfO9hza1q6gZfLf",
+      "above": "1RZbcXfwfO9hza1q6gZfLf",
+      "below": "2OMBkDrbTH6h4O1fIj5oAC",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "2OMBkDrbTH6h4O1fIj5oAC",
+      "b": "1a_nutRuvLiBgyB4ojQ6R3",
+      "above": "1a_nutRuvLiBgyB4ojQ6R3",
+      "below": "2OMBkDrbTH6h4O1fIj5oAC",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "2OMBkDrbTH6h4O1fIj5oAC",
+      "b": "1jRZ_dbmfPvOztq8qc04ro",
+      "above": "1jRZ_dbmfPvOztq8qc04ro",
+      "below": "2OMBkDrbTH6h4O1fIj5oAC",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "2OMBkDrbTH6h4O1fIj5oAC",
+      "b": "22CUPxsp5VmxkJ$d0nb_Mx",
+      "above": "22CUPxsp5VmxkJ$d0nb_Mx",
+      "below": "2OMBkDrbTH6h4O1fIj5oAC",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "2_lhGOAB5HZuEuAvE9xcSz",
+      "b": "2LFXzuHpzPMOimTnZvwUuh",
+      "above": "2_lhGOAB5HZuEuAvE9xcSz",
+      "below": "2LFXzuHpzPMOimTnZvwUuh",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "2_lhGOAB5HZuEuAvE9xcSz",
+      "b": "2jMXg7M4TGpAY5tB5O$fUz",
+      "above": "2_lhGOAB5HZuEuAvE9xcSz",
+      "below": "2jMXg7M4TGpAY5tB5O$fUz",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "2_lhGOAB5HZuEuAvE9xcSz",
+      "b": "0xs_WfjiTOPRj$AJimGDlp",
+      "above": "0xs_WfjiTOPRj$AJimGDlp",
+      "below": "2_lhGOAB5HZuEuAvE9xcSz",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "2_lhGOAB5HZuEuAvE9xcSz",
+      "b": "1SyRcMWIPL$h_FYwOs1Lji",
+      "above": "1SyRcMWIPL$h_FYwOs1Lji",
+      "below": "2_lhGOAB5HZuEuAvE9xcSz",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "2_lhGOAB5HZuEuAvE9xcSz",
+      "b": "1YGB2wYX5KZALS8YTFeZRf",
+      "above": "1YGB2wYX5KZALS8YTFeZRf",
+      "below": "2_lhGOAB5HZuEuAvE9xcSz",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "2_lhGOAB5HZuEuAvE9xcSz",
+      "b": "2wYydueaDKY8EGRKSjjell",
+      "above": "2wYydueaDKY8EGRKSjjell",
+      "below": "2_lhGOAB5HZuEuAvE9xcSz",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "2bp444Y3fJFxb3osAe2GvQ",
+      "b": "0TsL3LZcjJie6VCqZyHZpE",
+      "above": "2bp444Y3fJFxb3osAe2GvQ",
+      "below": "0TsL3LZcjJie6VCqZyHZpE",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "2bp444Y3fJFxb3osAe2GvQ",
+      "b": "3XA$L9fOjO7xANLXnSXRTp",
+      "above": "2bp444Y3fJFxb3osAe2GvQ",
+      "below": "3XA$L9fOjO7xANLXnSXRTp",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "2bp444Y3fJFxb3osAe2GvQ",
+      "b": "1QO3nkfhPLGRIVpkCB0vPU",
+      "above": "1QO3nkfhPLGRIVpkCB0vPU",
+      "below": "2bp444Y3fJFxb3osAe2GvQ",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "2bp444Y3fJFxb3osAe2GvQ",
+      "b": "1U$FO3ogHIJOMaBWVk4uUF",
+      "above": "1U$FO3ogHIJOMaBWVk4uUF",
+      "below": "2bp444Y3fJFxb3osAe2GvQ",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "2bp444Y3fJFxb3osAe2GvQ",
+      "b": "1xc9AXnbvRX9ZZwG_sv1jX",
+      "above": "1xc9AXnbvRX9ZZwG_sv1jX",
+      "below": "2bp444Y3fJFxb3osAe2GvQ",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "2bp444Y3fJFxb3osAe2GvQ",
+      "b": "264CHRQ_9PlBmDcIhdfc5F",
+      "above": "264CHRQ_9PlBmDcIhdfc5F",
+      "below": "2bp444Y3fJFxb3osAe2GvQ",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "2gE0T0yPvOKOpl1EjOaDS6",
+      "b": "2pykjjckbNivZukA4ZSkJm",
+      "above": "2gE0T0yPvOKOpl1EjOaDS6",
+      "below": "2pykjjckbNivZukA4ZSkJm",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "2gE0T0yPvOKOpl1EjOaDS6",
+      "b": "36JDAULuHSXghJl_JFfA0$",
+      "above": "2gE0T0yPvOKOpl1EjOaDS6",
+      "below": "36JDAULuHSXghJl_JFfA0$",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "2gE0T0yPvOKOpl1EjOaDS6",
+      "b": "1aAAl_XGXJBg9TVbgJpt14",
+      "above": "1aAAl_XGXJBg9TVbgJpt14",
+      "below": "2gE0T0yPvOKOpl1EjOaDS6",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "2gE0T0yPvOKOpl1EjOaDS6",
+      "b": "1nVu8I1wjTfOYWiI6G1C8H",
+      "above": "1nVu8I1wjTfOYWiI6G1C8H",
+      "below": "2gE0T0yPvOKOpl1EjOaDS6",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "2gE0T0yPvOKOpl1EjOaDS6",
+      "b": "2Cp9qwyCbVZeRpzmkNCKwM",
+      "above": "2Cp9qwyCbVZeRpzmkNCKwM",
+      "below": "2gE0T0yPvOKOpl1EjOaDS6",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "2gE0T0yPvOKOpl1EjOaDS6",
+      "b": "2yMdho31XPKQdlY4gV4yXU",
+      "above": "2yMdho31XPKQdlY4gV4yXU",
+      "below": "2gE0T0yPvOKOpl1EjOaDS6",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "2nl2942n9PjBTF4xUUqaLF",
+      "b": "0L5jkNVcLNDuKDV5FmB0Vn",
+      "above": "2nl2942n9PjBTF4xUUqaLF",
+      "below": "0L5jkNVcLNDuKDV5FmB0Vn",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "2nl2942n9PjBTF4xUUqaLF",
+      "b": "2N1u$slx5TdPI3muKPbqIA",
+      "above": "2nl2942n9PjBTF4xUUqaLF",
+      "below": "2N1u$slx5TdPI3muKPbqIA",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "2nl2942n9PjBTF4xUUqaLF",
+      "b": "0xs_WfjiTOPRj$AJimGDlp",
+      "above": "0xs_WfjiTOPRj$AJimGDlp",
+      "below": "2nl2942n9PjBTF4xUUqaLF",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "2nl2942n9PjBTF4xUUqaLF",
+      "b": "1SyRcMWIPL$h_FYwOs1Lji",
+      "above": "1SyRcMWIPL$h_FYwOs1Lji",
+      "below": "2nl2942n9PjBTF4xUUqaLF",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "2nl2942n9PjBTF4xUUqaLF",
+      "b": "1YGB2wYX5KZALS8YTFeZRf",
+      "above": "1YGB2wYX5KZALS8YTFeZRf",
+      "below": "2nl2942n9PjBTF4xUUqaLF",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "2nl2942n9PjBTF4xUUqaLF",
+      "b": "2wYydueaDKY8EGRKSjjell",
+      "above": "2wYydueaDKY8EGRKSjjell",
+      "below": "2nl2942n9PjBTF4xUUqaLF",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "2rn7WdczPScxSi1ljzI7UZ",
+      "b": "0xIsNuou1HohKyvR4GBaBa",
+      "above": "2rn7WdczPScxSi1ljzI7UZ",
+      "below": "0xIsNuou1HohKyvR4GBaBa",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "2rn7WdczPScxSi1ljzI7UZ",
+      "b": "3PY_7ifkbUY8jScooPJgqP",
+      "above": "2rn7WdczPScxSi1ljzI7UZ",
+      "below": "3PY_7ifkbUY8jScooPJgqP",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "2rn7WdczPScxSi1ljzI7UZ",
+      "b": "0Dc9Rb_E1Tgfwl0RYy7WIp",
+      "above": "0Dc9Rb_E1Tgfwl0RYy7WIp",
+      "below": "2rn7WdczPScxSi1ljzI7UZ",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "2rn7WdczPScxSi1ljzI7UZ",
+      "b": "1r_DShOzHRMg13Vs0A3E0K",
+      "above": "1r_DShOzHRMg13Vs0A3E0K",
+      "below": "2rn7WdczPScxSi1ljzI7UZ",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "2rn7WdczPScxSi1ljzI7UZ",
+      "b": "24tizpFBTQN8eMBJ86MSIk",
+      "above": "24tizpFBTQN8eMBJ86MSIk",
+      "below": "2rn7WdczPScxSi1ljzI7UZ",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "2rn7WdczPScxSi1ljzI7UZ",
+      "b": "2sKJxOy9fM4AsMsexwNUeg",
+      "above": "2sKJxOy9fM4AsMsexwNUeg",
+      "below": "2rn7WdczPScxSi1ljzI7UZ",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "3ZkPjwKF9PZut4KUARJIUU",
+      "b": "01I_01ro5Ughc$qtefwDZK",
+      "above": "3ZkPjwKF9PZut4KUARJIUU",
+      "below": "01I_01ro5Ughc$qtefwDZK",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "3ZkPjwKF9PZut4KUARJIUU",
+      "b": "3QA5sMauXP_eKZEnXYo$ff",
+      "above": "3ZkPjwKF9PZut4KUARJIUU",
+      "below": "3QA5sMauXP_eKZEnXYo$ff",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "3ZkPjwKF9PZut4KUARJIUU",
+      "b": "0Dc9Rb_E1Tgfwl0RYy7WIp",
+      "above": "0Dc9Rb_E1Tgfwl0RYy7WIp",
+      "below": "3ZkPjwKF9PZut4KUARJIUU",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "3ZkPjwKF9PZut4KUARJIUU",
+      "b": "1r_DShOzHRMg13Vs0A3E0K",
+      "above": "1r_DShOzHRMg13Vs0A3E0K",
+      "below": "3ZkPjwKF9PZut4KUARJIUU",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "3ZkPjwKF9PZut4KUARJIUU",
+      "b": "24tizpFBTQN8eMBJ86MSIk",
+      "above": "24tizpFBTQN8eMBJ86MSIk",
+      "below": "3ZkPjwKF9PZut4KUARJIUU",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "3ZkPjwKF9PZut4KUARJIUU",
+      "b": "2sKJxOy9fM4AsMsexwNUeg",
+      "above": "2sKJxOy9fM4AsMsexwNUeg",
+      "below": "3ZkPjwKF9PZut4KUARJIUU",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "3dGTGN71vS5R9GayZDx8_P",
+      "b": "2fEQYZnALVaPQ7s54SS8mr",
+      "above": "3dGTGN71vS5R9GayZDx8_P",
+      "below": "2fEQYZnALVaPQ7s54SS8mr",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "3dGTGN71vS5R9GayZDx8_P",
+      "b": "3_tFfcztTRv8bx9D6yWn6b",
+      "above": "3dGTGN71vS5R9GayZDx8_P",
+      "below": "3_tFfcztTRv8bx9D6yWn6b",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "3dGTGN71vS5R9GayZDx8_P",
+      "b": "15y5KnPibHYAxWtXwUi8IY",
+      "above": "15y5KnPibHYAxWtXwUi8IY",
+      "below": "3dGTGN71vS5R9GayZDx8_P",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "3dGTGN71vS5R9GayZDx8_P",
+      "b": "1WHJElw3fUuubxEkYgI6zt",
+      "above": "1WHJElw3fUuubxEkYgI6zt",
+      "below": "3dGTGN71vS5R9GayZDx8_P",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "3dGTGN71vS5R9GayZDx8_P",
+      "b": "3cFx0b6r5NGvHmOj_q3hMv",
+      "above": "3cFx0b6r5NGvHmOj_q3hMv",
+      "below": "3dGTGN71vS5R9GayZDx8_P",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "3dGTGN71vS5R9GayZDx8_P",
+      "b": "3pX_UX1dvIhfmU47WAdsc4",
+      "above": "3pX_UX1dvIhfmU47WAdsc4",
+      "below": "3dGTGN71vS5R9GayZDx8_P",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "3tX6izBDDPD8_O2nihlDmg",
+      "b": "1FY4i$Bo9TuxN8PKPdEKSe",
+      "above": "3tX6izBDDPD8_O2nihlDmg",
+      "below": "1FY4i$Bo9TuxN8PKPdEKSe",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "3tX6izBDDPD8_O2nihlDmg",
+      "b": "1onwNwHkTQRuYdKW0SoEne",
+      "above": "3tX6izBDDPD8_O2nihlDmg",
+      "below": "1onwNwHkTQRuYdKW0SoEne",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "3tX6izBDDPD8_O2nihlDmg",
+      "b": "1g8EbrzunJL9swxSl9MTev",
+      "above": "1g8EbrzunJL9swxSl9MTev",
+      "below": "3tX6izBDDPD8_O2nihlDmg",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "3tX6izBDDPD8_O2nihlDmg",
+      "b": "2OflnccLzUBh00rdZhWeaS",
+      "above": "2OflnccLzUBh00rdZhWeaS",
+      "below": "3tX6izBDDPD8_O2nihlDmg",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "3tX6izBDDPD8_O2nihlDmg",
+      "b": "37NkjDHCbIb8y808Q2zdoC",
+      "above": "37NkjDHCbIb8y808Q2zdoC",
+      "below": "3tX6izBDDPD8_O2nihlDmg",
+      "direction": "z",
+      "overlap_area": 0.0016
+    },
+    {
+      "a": "3tX6izBDDPD8_O2nihlDmg",
+      "b": "3afjdQ6cjH9gnYbmiC55Zp",
+      "above": "3afjdQ6cjH9gnYbmiC55Zp",
+      "below": "3tX6izBDDPD8_O2nihlDmg",
+      "direction": "z",
+      "overlap_area": 0.0016
+    }
+  ],
+  "aabb_min": [
+    -1.36,
+    -1.14,
+    0.0
+  ],
+  "aabb_max": [
+    1.36,
+    1.14,
+    0.7
+  ]
+}
