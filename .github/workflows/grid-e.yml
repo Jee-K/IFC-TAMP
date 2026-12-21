@@ -1,0 +1,99 @@
+name: Grid E target diagnostics
+on:
+  push:
+    branches: [experiment/grid90-test]
+    paths: ['.github/workflows/grid-e.yml']
+permissions:
+  contents: read
+  statuses: write
+jobs:
+  probe:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        scene: [exterior, closed, open]
+    env:
+      CASE: ${{ matrix.scene }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Prepare diagnostic in temporary checkout
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import subprocess,os
+          subprocess.run(['python','experiments/bay10/grid.py'],check=True)
+          Path('probe.json').write_bytes(Path('experiments/bay10/GridE_'+os.environ['CASE']+'.json').read_bytes())
+          # Stop only after checked execution of the first target stage.
+          planner=Path('examples/pybullet/tamp/planner.py')
+          src=planner.read_text()
+          anchor='            save_plan_json(problem, plan, stage_log, cost, planner_name, seed=seed)'
+          assert src.count(anchor)==1
+          planner.write_text(src.replace(anchor,anchor+'\n            break  # diagnostic first stage only'))
+          PY
+      - name: Install and build
+        run: |
+          python -m pip install -r requirements.txt
+          python downward/build.py release -j2
+      - name: Plan and check execution
+        run: |
+          python -u examples/pybullet/tamp/run_100_experiments.py \
+            --scene "$PWD/probe.json" --runs 1 --seed-start 17 --planning staged --max-time 300 \
+            --timeout "$([ "$CASE" = single_bay ] && echo 1080 || echo 480)" \
+            --touch-cap 3 --base-planners birrt --task-planner ff-lazy --algorithm adaptive \
+            --mppi off --clutter 0 --output "$RUNNER_TEMP/diag"
+      - name: Publish metrics
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import os,json,csv,subprocess,collections
+          from pathlib import Path
+          e=os.environ
+          d=Path(e['RUNNER_TEMP'])/'diag'
+          name=e['CASE']
+          def send(k,msg,state='success'):
+              print(k,msg,flush=True)
+              with open(e['GITHUB_STEP_SUMMARY'],'a') as f: print(name,k,msg,'\n',file=f)
+              subprocess.run(['gh','api','--silent','--method','POST','repos/'+e['GITHUB_REPOSITORY']+'/statuses/'+e['GITHUB_SHA'],
+                  '-f','context=gridE/'+name+'/'+k,'-f','state='+state,'-f','description='+msg[:139],
+                  '-f','target_url='+e['GITHUB_SERVER_URL']+'/'+e['GITHUB_REPOSITORY']+'/actions/runs/'+e['GITHUB_RUN_ID']],check=False)
+          logs=list(d.glob('trials/*/attempt_*/console.log'))
+          checks=0
+          stage='none'
+          touches=collections.Counter()
+          for log in logs:
+              for line in log.open(errors='replace'):
+                  if line.startswith(('[STAGE ', '[RESULT]', '[EXECUTION CHECK]', 'RuntimeError:', 'ValueError:')):print(line.strip())
+                  if line.startswith('[STAGE '): stage=line.split(']')[0][1:]
+                  if line.startswith('[EXECUTION CHECK]'): checks+=1
+                  if line.startswith('[TOUCH IK SUCCESS]'): touches[line.split('] ')[1].split(' via ')[0]]+=1
+              with log.open('rb') as f:
+                  f.seek(max(0,log.stat().st_size-1500))
+                  print(f.read().decode(errors='replace'))
+          def rows(file):
+              return list(csv.DictReader((d/file).open())) if (d/file).exists() else []
+          r=(rows('runs.csv') or [{}])[0]
+          ok=r.get('status')=='success' and checks==(10 if name=='single_bay' else 1)
+          send('outcome',r.get('status','setup error')+' '+stage+' checked='+str(checks)+' '+ ' '.join(k+'='+r.get(k,'') for k in ('picks','places','disconnects','wall_seconds')), 'success' if ok else 'failure')
+          metrics=rows('statistics.csv')
+          for a in metrics:print(a)
+          stats={v['metric']:v for v in metrics if v['scope']=='run'} or {v['metric']:v for v in metrics}
+          def rate(k):
+              v=stats.get(k)
+              return v['successes']+'/'+v['attempts'] if v else '-'
+          for phase in ('disconnect','pick','place'):
+              msg='base '+rate(phase+'_base_candidates')+' IK '+rate(phase+'_ik_endpoints')+' arm '+rate('arm_path_'+phase)
+              send(phase,msg+' '+str(stats.get(phase+'_ik_endpoints',{}).get('outcomes','')))
+          send('motion','base queries '+rate('base_queries')+' trajectory '+rate('cfree_traj_pose')+' touch '+str(dict(touches)))
+          if r.get('status') not in ('success','fail'): raise SystemExit(1)
+          PY
