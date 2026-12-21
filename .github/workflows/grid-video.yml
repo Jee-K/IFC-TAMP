@@ -1,0 +1,105 @@
+name: Grid E simulation recording
+on:
+  push:
+    branches: [experiment/grid90-test]
+    paths: ['.github/workflows/grid-video.yml']
+permissions:
+  actions: read
+  contents: write
+  statuses: write
+jobs:
+  video:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 85
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      LP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Prepare renderer
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb xauth ffmpeg fonts-dejavu-core libgl1-mesa-dri
+          python -m pip install -r requirements.txt pillow
+          python downward/build.py release -j3
+      - name: Wait for approved capture job
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for n in {1..110}; do
+            status=$(gh api repos/Jee-K/IFC-TAMP/actions/runs/50859102340 --jq .status)
+            if [ "$status" = completed ]; then exit 0; fi
+            sleep 20
+          done
+          exit 1
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50859102340
+          pattern: replay-*
+          path: captures
+      - name: Select an audited trajectory
+        run: |
+          python - <<'PY'
+          import json,shutil
+          from pathlib import Path
+          out=Path('media/grid-e')
+          out.mkdir(exist_ok=True,parents=True)
+          for f in sorted(Path('captures').glob('*/audit.json')):
+              audit=json.loads(f.read_text())
+              print(f,audit['failure_counts'])
+              if not audit['valid'] or len(audit['placements'])!=11: continue
+              for n in ('plan.json','scene.json','audit.json'):shutil.copy(f.parent/n,out/n)
+              plan=json.loads((out/'plan.json').read_text())
+              plan['metadata']['ifc_file']=None
+              (out/'plan.json').write_text(json.dumps(plan,separators=(',',':')))
+              break
+          else:raise RuntimeError('No validated trajectory')
+          PY
+          cd media/grid-e
+          python ../../examples/pybullet/tamp/replay_plan.py plan.json --headless --audit --report audit.json
+      - name: Publish replay bundle to experiment branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f media/grid-e/{plan,scene,audit}.json
+          git commit -m 'Save audited Grid E center-joist plan for local replay'
+          git -c credential.helper='!gh auth git-credential' push origin HEAD:refs/heads/experiment/grid90-test
+      - name: Check camera frames
+        run: |
+          cd media/grid-e
+          PREVIEW=1 xvfb-run -a python -u ../../experiments/bay10/record.py || { DIRECT=1 PREVIEW=1 python -u ../../experiments/bay10/record.py; echo DIRECT=1 >> "$GITHUB_ENV"; }
+      - name: Save preview frames
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -f media/grid-e/{overview,sample}.jpg
+          git commit -m 'Preview the Grid E starting arrangement and center grasp'
+          git -c credential.helper='!gh auth git-credential' push origin HEAD:refs/heads/experiment/grid90-test
+      - name: Record simulation
+        run: |
+          cd media/grid-e
+          xvfb-run -a python -u ../../experiments/bay10/record.py
+          ffprobe -v error -show_format GridE.mp4
+      - name: Publish MP4 on experiment branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -f media/grid-e/GridE.mp4
+          git commit -m 'Record Grid E disassembly and final center joist placement'
+          git -c credential.helper='!gh auth git-credential' push origin HEAD:refs/heads/experiment/grid90-test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: GridE
+          path: media/grid-e/
+          retention-days: 7
