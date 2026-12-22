@@ -1,0 +1,95 @@
+name: Deck post height comparison
+on:
+  push:
+    branches: [experiment/grid90-test]
+    paths: ['.github/workflows/deck-height.yml']
+permissions:
+  contents: read
+  statuses: write
+jobs:
+  probe:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 28
+    strategy:
+      fail-fast: false
+      matrix:
+        height: [250, 350, 400, 500, 640]
+        scene: [bay]
+        seed: [17, 23, 0]
+    env:
+      POST: ${{ matrix.height }}
+      SEED: ${{ matrix.seed }}
+      CASE: ${{ matrix.scene }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Prepare diagnostic in temporary checkout
+        run: |
+          python experiments/bay10/deck.py "$POST" "$CASE"
+      - name: Install and build
+        run: |
+          python -m pip install -r requirements.txt
+          python downward/build.py release -j2
+      - name: Plan and check execution
+        run: |
+          python -u examples/pybullet/tamp/run_100_experiments.py \
+            --scene "$PWD/probe.json" --runs 1 --seed-start "$SEED" --planning staged --max-time 300 \
+            --timeout 1080 \
+            --touch-cap 3 --base-planners birrt --task-planner ff-lazy --algorithm adaptive \
+            --mppi off --clutter 0 --output "$RUNNER_TEMP/diag"
+      - name: Publish metrics
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import os,json,csv,subprocess,collections
+          from pathlib import Path
+          e=os.environ
+          d=Path(e['RUNNER_TEMP'])/'diag'
+          name=e['CASE']+'_'+e['POST']+'_'+e['SEED']
+          def send(k,msg,state='success'):
+              print(k,msg,flush=True)
+              with open(e['GITHUB_STEP_SUMMARY'],'a') as f: print(name,k,msg,'\n',file=f)
+              subprocess.run(['gh','api','--silent','--method','POST','repos/'+e['GITHUB_REPOSITORY']+'/statuses/'+e['GITHUB_SHA'],
+                  '-f','context=deck/'+name+'/'+k,'-f','state='+state,'-f','description='+msg[:139],
+                  '-f','target_url='+e['GITHUB_SERVER_URL']+'/'+e['GITHUB_REPOSITORY']+'/actions/runs/'+e['GITHUB_RUN_ID']],check=False)
+          logs=list(d.glob('trials/*/attempt_*/console.log'))
+          checks=0; placed=[]; errors=[]
+          stage='none'
+          touches=collections.Counter()
+          for log in logs:
+              for line in log.open(errors='replace'):
+                  if line.startswith(('[STAGE ', '[RESULT]', '[EXECUTION CHECK]', 'RuntimeError:', 'ValueError:')):print(line.strip())
+                  if line.startswith('[STAGE '): stage=line.split(']')[0][1:]
+                  if line.startswith('[EXECUTION CHECK]'): checks+=1; placed.append(line.split()[2])
+                  if line.startswith(('RuntimeError:', 'ValueError:', 'AssertionError:', 'KeyError:')): errors.append(line.strip())
+                  if line.startswith('[TOUCH IK SUCCESS]'): touches[line.split('] ')[1].split(' via ')[0]]+=1
+              with log.open('rb') as f:
+                  f.seek(max(0,log.stat().st_size-1500))
+                  print(f.read().decode(errors='replace'))
+          def rows(file):
+              return list(csv.DictReader((d/file).open())) if (d/file).exists() else []
+          r=(rows('runs.csv') or [{}])[0]
+          expected={'bay':(10,12),'direct':(1,2),'clear':(11,14)}[e['CASE']]
+          n,k=expected
+          ok=(r.get('status')=='success' and len(set(placed))==checks==n and
+              all(float(r[a])==n for a in ('picks','places')) and float(r['disconnects'])==k
+              and (e['CASE']=='bay' or placed[-1]=='J_MC_2'))
+          send('outcome','{} {} checked={} picks={} places={} disconnects={} wall={} verified={}'.format(
+               r.get('status','error'),stage,checks,r.get('picks',''),r.get('places',''),r.get('disconnects',''),r.get('wall_seconds',''),int(ok)), 'success' if ok else 'failure')
+          send('checked',','.join(placed) or str(errors) or 'none')
+          metrics=rows('statistics.csv')
+          stats={v['metric']:v for v in metrics if v['scope']=='stage'} or {v['metric']:v for v in metrics}
+          def rate(k):
+              v=stats.get(k)
+              return v['successes']+'/'+v['attempts'] if v else '-'
+          send('paths',' '.join(k+'='+rate(k) for k in ('arm_path_disconnect','arm_path_pick','arm_path_place','base_queries','cfree_traj_pose')))
+          if r.get('status') not in ('success','fail','timeout') or (r.get('status')=='success' and not ok):raise SystemExit(1)
+          PY
