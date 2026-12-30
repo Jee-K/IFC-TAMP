@@ -17,7 +17,7 @@ cd ../IFC-TAMP-adaptive-local
 git diff b591da4e8ce447cd0db65b70d33890af4a57ef46 origin/experiment/grid90-test -- \
   examples/pybullet/tamp/{adaptive_stages.py,test_adaptive_stages.py,planner.py,planning/problem.py,run_100_experiments.py} \
   examples/pybullet/utils/pybullet_tools/pr2_primitives.py \
-  experiments/bay10/{ADAPTIVE.md,Deck250_layer.json,Deck250_layer.ifc,check_adaptive.py,test_check_adaptive.py} \
+  experiments/bay10/{ADAPTIVE.md,adaptive_seed17.csv,Deck250_layer.json,Deck250_layer.ifc,check_adaptive.py,test_check_adaptive.py} \
   | git apply --3way --index
 git diff --cached --stat
 ```
@@ -67,3 +67,22 @@ python experiments/bay10/check_adaptive.py diagnostic
 ```
 
 The second command independently checks the recorded sequence, local dependencies, unique releases, slot order and agreement with the placement trace. It reports recovered parts and the four center joists. For a timed-out trial, inspect the complete flag separately from the validity of the replayed prefix.
+
+## Observed seed 17 sequence
+
+The [recorded run](https://github.com/Jee-K/IFC-TAMP/actions/runs/52707356225) used commit b3e62bb732a9f35929292b05b6cea2690233eb44. See [adaptive_seed17.csv](adaptive_seed17.csv) for all placements. The scheduler never reads that file. The solver recorded 3,426.069 seconds, 141 candidate searches, 51 no-plan outcomes, 90 successful execution checks, 108 disconnects and 288 base moves. Headless replay reported 307,241 samples and an empty failure count. The separate dependency checker also passed.
+
+| Removal numbers | What was placed |
+|---|---|
+| 1–32 | All joists outside the center bay |
+| 33–48 | All beams outside the center bay |
+| 49–56 | Eight columns on the west side |
+| 57 | J_MC_0 |
+| 58 | C_MW_N1 |
+| 59–61 | J_MC_1, J_MC_2, J_MC_3 |
+| 62–64 | B_MC_N, C_MC_N1, B_MC_S |
+| 65–90 | Remaining columns |
+
+J_MC_2 returned no plan at the state preceding removal 58. The solver then placed C_MW_N1 and J_MC_1 before placing J_MC_2. The four center joists and B_MC_S each had at least one no-plan outcome before a successful retry following a lower-priority removal. This is one observed sequence under sampling budgets. A controlled study would need to hold the robot state and sampling conditions fixed when comparing obstacle configurations to attribute the improvement to a particular removal.
+
+The original workflow shows a failed solve step because Python exited with code 120 after printing batch success. Its stderr logger pointed to a closed log file during shutdown. The [follow-up run](https://github.com/Jee-K/IFC-TAMP/actions/runs/52719917387) tested the corrected logger under Python 3.11, ran eight policy and validation tests, and verified every CSV row against the original run's plan, trace and replay report. This follow-up reused the recorded trajectories. It did not perform another stochastic solve.
