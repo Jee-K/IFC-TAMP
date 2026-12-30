@@ -48,6 +48,26 @@ if files:
         attempts=[(e['step'],e['result']) for e in events if e.get('name')==name and e['result']!='start']
         report(name, str(len(attempts))+' '+str(attempts[-5:]))
 import re
-job = subprocess.run(['gh','api','repos/'+env['GITHUB_REPOSITORY']+'/actions/jobs/163120919051/logs'],
+import csv
+job = subprocess.run(['gh','run','view','52707356225','--log-failed'],
                      capture_output=True)
-report('exit-code',str(re.findall(r'Process completed with exit code (\d+)',job.stdout.decode(errors='replace'))))
+report('exit-code',str((job.returncode,re.findall(r'exit code (\d+)',job.stdout.decode(errors='replace')))))
+from check_adaptive import check
+plan = json.loads((root/'plan.json').read_text())
+scene = json.loads((root/'scene.json').read_text())
+analysis = check(scene, events, plan, a)
+assert analysis['complete'] and analysis['replay_audited']
+with Path(__file__).with_name('adaptive_seed17.csv').open() as stream:
+    rows = list(csv.DictReader(stream))
+actions = [act for act in plan['actions'] if act['type'] == 'place']
+assert len(rows) == len(actions) == 90
+released = Counter(act['extract_object'] for act in plan['actions'] if act['type']=='disconnect')
+returned = {e['name'] for e in analysis['recovered']}
+for i,(row,act) in enumerate(zip(rows,actions),1):
+    assert i == int(row['removal'])
+    assert row['member'] == act['object_name']
+    assert row['group'] == act['placement_group']
+    assert int(row['slot']) == act['placement_rank']
+    assert int(row['releases']) == released[row['member']]
+    assert row['returned_after_lower_priority'] == str(row['member'] in returned)
+report('validated', '90 of 90 CSV records agree with the saved plan, replay report and scheduling trace')

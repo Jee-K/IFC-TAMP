@@ -72,6 +72,7 @@ class TeeLogger:
     """Duplicates stdout/stderr to both terminal and a log file."""
     def __init__(self, log_path):
         self.terminal = sys.stdout
+        self.original_stderr = sys.stderr
         self.log_file = open(log_path, 'w')
 
     def write(self, message):
@@ -87,6 +88,9 @@ class TeeLogger:
         self.log_file.flush()
 
     def close(self):
+        # Avoid flushing a closed stderr tee at Python shutdown (exit 120).
+        if sys.stderr is self:
+            sys.stderr = self.original_stderr
         self.log_file.close()
 
 

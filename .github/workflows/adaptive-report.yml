@@ -15,6 +15,27 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check scheduler and CLI shutdown
+        run: |
+          python examples/pybullet/tamp/test_adaptive_stages.py
+          python experiments/bay10/test_check_adaptive.py
+          python - <<'PY'
+          import datetime, os, sys, tempfile
+          from pathlib import Path
+          source = Path('examples/pybullet/tamp/planner.py').read_text()
+          exec(source[source.index('class TeeLogger'):source.index('def save_plan_json')])
+          with tempfile.TemporaryDirectory() as folder:
+              os.environ['BIM_TAMP_LOG_DIR'] = folder
+              stderr = sys.stderr
+              setup_logging()
+              print('Batch logger smoke test')
+              sys.stdout.close()
+              sys.stdout = sys.stdout.terminal
+              assert sys.stderr is stderr
+          PY
       - uses: actions/download-artifact@v4
         with:
           name: adaptive-deck-17
