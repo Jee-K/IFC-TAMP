@@ -13,10 +13,13 @@ def check(scene, trace, plan, audit=None):
     names = {m['guid']: m['name'] for m in scene['members']}
     group = {m['name']: m['group'] for m in scene['members']}
     order = scene['group_order']
-    require(len(group) == len(names) == 90 and len(order) == 3, 'Unexpected scene')
-    require([list(group.values()).count(g) for g in order] == [36, 18, 36], 'Group sizes')
+    # Scenes are whole bays of 4 joists, 2 beams and 4 columns (the 3 x 3 deck has 9 bays).
+    bays, extra = divmod(len(scene['members']), 10)
+    require(bays >= 1 and not extra and len(group) == len(names) == len(scene['members']) and len(order) == 3,
+            'Unexpected scene')
+    require([list(group.values()).count(g) for g in order] == [4*bays, 2*bays, 4*bays], 'Group sizes')
     contacts = {(names[c['above']], names[c['below']]) for c in scene['connections']}
-    require(len(contacts) == 108, 'Expected 108 unique support edges')
+    require(len(contacts) == 12*bays, 'Expected 12 unique support edges per bay')
     needs, joints = defaultdict(set), defaultdict(set)
     for a, b in contacts:
         needs[b].add(a)
@@ -71,7 +74,7 @@ def check(scene, trace, plan, audit=None):
     if audit is not None:
         require(audit['valid'] and len(audit['placements']) == len(placements), 'Replay audit failed')
     return dict(placed=len(placements), releases=len(released), counts=dict(ranks),
-                complete=len(placements) == 90 and len(released) == 108,
+                complete=len(placements) == len(names) and len(released) == len(contacts),
                 replay_audited=audit is not None,
                 sequence=[(k, len(list(items))) for k, items in groupby(map(group.get, placements))],
                 center_joist_steps={b:i for i,b in enumerate(placements,1) if b.startswith('J_MC_')},

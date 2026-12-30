@@ -1,0 +1,10 @@
+case,bays,components,joists,beams,columns,contacts,new_bay,width_mm,depth_mm,height_mm,seam_mm,ifc,json
+1,1,10,4,2,4,12,MC,600,420,310,,Deck250_01B_10C.ifc,Deck250_01B_10C.json
+2,2,20,8,4,8,24,NC,600,865,310,25,Deck250_02B_20C.ifc,Deck250_02B_20C.json
+3,3,30,12,6,12,36,ME,1225,865,310,25,Deck250_03B_30C.ifc,Deck250_03B_30C.json
+4,4,40,16,8,16,48,NE,1225,865,310,25,Deck250_04B_40C.ifc,Deck250_04B_40C.json
+5,5,50,20,10,20,60,SC,1225,1310,310,25,Deck250_05B_50C.ifc,Deck250_05B_50C.json
+6,6,60,24,12,24,72,SE,1225,1310,310,25,Deck250_06B_60C.ifc,Deck250_06B_60C.json
+7,7,70,28,14,28,84,MW,1850,1310,310,25,Deck250_07B_70C.ifc,Deck250_07B_70C.json
+8,8,80,32,16,32,96,NW,1850,1310,310,25,Deck250_08B_80C.ifc,Deck250_08B_80C.json
+9,9,90,36,18,36,108,SW,1850,1310,310,25,Deck250_09B_90C.ifc,Deck250_09B_90C.json

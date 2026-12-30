@@ -34,36 +34,62 @@ def support_graph(problem):
     return needs
 
 
-def candidate_view(problem, body, removed):
-    group = problem.object_groups[body]
+def candidate_view(problem, bodies, removed):
+    """Solve view for one member, or a window of same-class members.
+
+    With several members the task planner chooses their order. Each takes
+    the next consecutive slot on the class plate.
+    """
+    bodies = list(bodies) if isinstance(bodies, (list, tuple)) else [bodies]
+    selected = set(bodies)
+    group = problem.object_groups[bodies[0]]
+    if len(selected) != len(bodies) or any(problem.object_groups[b] != group for b in bodies):
+        raise ValueError('A window needs distinct members of one class')
     view = copy(problem)
-    view.movable = [body]
+    view.movable = bodies
     # robot_geometry.make_connection creates visual-only spheres.
     markers = {getattr(c, 'marker', None) for c in problem.connections}
     view.fixed = ([b for b in problem.fixed if b not in markers] +
-                  [b for b in problem.movable if b != body])
+                  [b for b in problem.movable if b not in selected])
     view.base_broad_phase = BaseObstacles
     view.connections = [c for c in problem.connections
-                        if body in c.bodies and removed.isdisjoint(c.bodies)]
-    view.goal_on = [(b, s) for b, s in problem.goal_on if b == body]
+                        if not selected.isdisjoint(c.bodies) and removed.isdisjoint(c.bodies)]
+    view.goal_on = [(b, s) for b, s in problem.goal_on if b in selected]
     view.group_order = (group,)
     view.layout_members = [b for b in problem.movable if problem.object_groups[b] == group]
     view.slot_index = len(removed.intersection(view.layout_members))
+    view.slot_count = len(bodies)
     view.ik_stats = {'attempts': 0, 'success': 0}
     return view
 
 
-def schedule(problem, needs, xy, attempt, emit):
-    """Greedy one-member solves. Revisit the highest priority after each commit.
+def schedule(problem, needs, xy, attempt, emit, window=1):
+    """Greedy solves. Revisit the highest priority after each commit.
 
     Defer a failed solve until a nearby removal, or retry all eligible members
     once with the full budget if a sweep makes no progress.
+
+    With window > 1, first offer the planner the top `window` eligible members
+    of the leading class and let it order them. A successful window must
+    return detail['order'], the placed bodies in plan order; all are committed.
+    A failed window defers nobody. Its members fall back to one-member
+    attempts (in the usual priority order) until a nearby removal readmits a
+    deferred one. window=1 reproduces the one-member behaviour exactly.
     """
     groups = problem.object_groups
     order = {g: i for i, g in enumerate(problem.group_order)}
     center = tuple(sum(x[i] for x in xy.values()) / len(xy) for i in (0, 1))
-    removed, deferred = set(), set()
+    removed, deferred, solo = set(), set(), set()
     last = None
+
+    def commit(b):
+        nonlocal deferred, last
+        removed.add(b)
+        last = b
+        readmitted = {x for x in deferred if x != b and math.dist(xy[b], xy[x]) <= 1.25}
+        deferred -= readmitted | {b}
+        solo.difference_update(readmitted | {b})
+
     while len(removed) < len(needs):
         eligible = [b for b in needs if b not in removed and needs[b] <= removed]
         def priority(b):
@@ -71,6 +97,29 @@ def schedule(problem, needs, xy, attempt, emit):
             d = -math.dist(xy[b], center) if last is None else math.dist(xy[b], xy[last])
             return order[groups[b]], d, b
         eligible.sort(key=priority)
+        ready = [b for b in eligible if b not in deferred]
+        if window > 1 and ready and ready[0] not in solo:
+            batch = [b for b in ready if groups[b] == groups[ready[0]] and b not in solo][:window]
+            if len(batch) > 1:
+                names = [problem.body_names[b] for b in batch]
+                event = dict(step=len(removed)+1, names=names, group=groups[batch[0]], window=len(batch))
+                emit(dict(event, result='window_start'))
+                start = time.monotonic()
+                result, detail = attempt(candidate_view(problem, batch, removed), False)
+                detail = dict(detail)
+                placed = detail.pop('order', None) if result == 'placed' else None
+                if result == 'placed' and (placed is None or sorted(placed) != sorted(batch)):
+                    raise RuntimeError('A successful window must place every member once')
+                emit(dict(event, result='window_'+result, detail=detail,
+                          seconds=round(time.monotonic()-start, 3),
+                          order=[problem.body_names[b] for b in placed] if placed else None))
+                if result == 'placed':
+                    for b in placed:
+                        commit(b)
+                        emit(dict(step=len(removed), name=problem.body_names[b],
+                                  group=groups[b], retry=False, window=len(batch), result='placed'))
+                    continue
+                solo.update(batch)
         for retry in (False, True):
             for b in eligible:
                 if b in deferred and not retry:
@@ -83,9 +132,7 @@ def schedule(problem, needs, xy, attempt, emit):
                 emit(dict(event, result=result, detail=detail,
                           seconds=round(time.monotonic()-start, 3)))
                 if result == 'placed':
-                    removed.add(b)
-                    last = b
-                    deferred = {x for x in deferred if x != b and math.dist(xy[b], xy[x]) > 1.25}
+                    commit(b)
                     break
                 deferred.add(b)
             else:

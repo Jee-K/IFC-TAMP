@@ -75,8 +75,9 @@ def build_initial_facts(problem):
         layout = ordered_layout(member_dimensions, upright=upright)
         offset = getattr(problem, 'slot_index', 0)
         if hasattr(problem, 'slot_index'):
-            # Prior placements remain real fixed obstacles in a singleton solve.
-            layout['centers'] = [layout['centers'][offset]]
+            # Prior placements remain real fixed obstacles in a singleton or window solve.
+            count = getattr(problem, 'slot_count', 1)
+            layout['centers'] = layout['centers'][offset:offset+count]
         original_face = getattr(problem, 'original_resting_face', False)
         if original_face:
             envelope = tuple(np.max([original_resting_orientation(d)[0]

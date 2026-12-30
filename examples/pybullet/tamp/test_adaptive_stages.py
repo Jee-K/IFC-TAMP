@@ -85,6 +85,83 @@ class AdaptiveStagesTest(unittest.TestCase):
         self.assertEqual([b[0] for b in done[:35]], ['J'] * 35)
         self.assertTrue(any(e.get('name') == 'J_MC_2' and e['result'] == 'no_plan' for e in events))
 
+    def window_run(self, blocked):
+        """Fake planner: orders each window in reverse; `blocked(b, done)` -> no plan."""
+        done, events, counts, releases, views = [], [], Counter(), [], []
+        deferred_now = set()
+        def simulate(view, retry):
+            group, = view.group_order
+            views.append(list(view.movable))
+            self.assertEqual(len({self.p.object_groups[b] for b in view.movable}), 1)
+            self.assertEqual(view.slot_index, counts[group])
+            self.assertEqual(view.slot_count, len(view.movable))
+            self.assertEqual(set(view.fixed), (set(self.p.movable) - set(view.movable)) | {'wall'})
+            for b in view.movable:
+                self.assertTrue(self.needs[b].issubset(done))
+                self.assertNotIn(b, done)
+            if len(view.movable) > 1:
+                # Windows never include a member deferred by an earlier one-member failure.
+                self.assertTrue(deferred_now.isdisjoint(view.movable))
+            if any(blocked(b, done) for b in view.movable):
+                if len(view.movable) == 1:
+                    deferred_now.add(view.movable[0])
+                return 'no_plan', {}
+            order = list(reversed(view.movable))
+            for b in order:
+                done.append(b)
+                counts[group] += 1
+                deferred_now.discard(b)
+            releases.extend(c.bodies for c in view.connections)
+            return 'placed', ({'order': order} if len(order) > 1 else {})
+        def emit(e):
+            events.append(e)
+            if e['result'] == 'placed':
+                # Mirror the scheduler's readmission rule for the window assertion above.
+                xy = self.xy[e['name']]
+                for x in list(deferred_now):
+                    if (xy[0]-self.xy[x][0])**2 + (xy[1]-self.xy[x][1])**2 <= 1.25**2:
+                        deferred_now.discard(x)
+        ok = schedule(self.p, self.needs, self.xy, simulate, emit, window=3)
+        return ok, done, events, releases, views
+
+    def test_window_planner_orders_members(self):
+        ok, done, events, releases, views = self.window_run(lambda b, done: False)
+        self.assertTrue(ok)
+        self.assertEqual(len(done), 90)
+        self.assertEqual(len(set(releases)), 108)
+        self.assertEqual(len(releases), 108)
+        self.assertTrue(all(len(v) <= 3 for v in views))
+        self.assertGreater(sum(len(v) == 3 for v in views), 20)
+        # Each committed window follows the planner's (reversed) order, not the rule order.
+        first = next(e for e in events if e['result'] == 'window_placed')
+        self.assertEqual(first['order'], list(reversed(first['names'])))
+        self.assertEqual([e['name'] for e in events if e['result'] == 'placed'], done)
+        self.assertEqual([b[0] for b in done[:36]], ['J'] * 36)
+
+    def test_window_failure_falls_back_and_recovers(self):
+        blocked = lambda b, done: b == 'J_MC_2' and 'C_NC_S0' not in done
+        ok, done, events, releases, views = self.window_run(blocked)
+        self.assertTrue(ok)
+        self.assertEqual(len(done), 90)
+        self.assertEqual(len(set(releases)), 108)
+        self.assertGreater(done.index('J_MC_2'), done.index('C_NC_S0'))
+        failed = [e for e in events if e['result'] == 'window_no_plan']
+        self.assertTrue(failed and all('J_MC_2' in e['names'] for e in failed))
+        self.assertTrue(any(e.get('name') == 'J_MC_2' and e['result'] == 'no_plan' for e in events))
+
+    def test_window_one_matches_default(self):
+        def run(**kw):
+            done, events = [], []
+            def simulate(view, retry):
+                b, = view.movable
+                if b == 'J_MC_2' and 'C_NC_S0' not in done:
+                    return 'no_plan', {}
+                done.append(b)
+                return 'placed', {}
+            schedule(self.p, self.needs, self.xy, simulate, events.append, **kw)
+            return done, events
+        self.assertEqual(run(), run(window=1))
+
     def test_stalls_without_illegal_advance(self):
         events = []
         def reject(view, retry):

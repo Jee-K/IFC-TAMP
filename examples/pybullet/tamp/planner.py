@@ -406,7 +406,8 @@ def main(batch=False, seed=None, base_planner='birrt', motion_fallback=False,
          selected_guids=None, select_ifc_types=False,
          scene_path=None, view_scene=False, exclude_groups=None,
          staged=False, collision_check_order='early', arm_cost_weight=1.,
-         search_mode='first', min_iterations=0, adaptive_stages=False):
+         search_mode='first', min_iterations=0, adaptive_stages=False,
+         adaptive_window=1):
     logger = setup_logging()
     run_stats = get_run_statistics()
     run_stats.log_path = logger.log_file.name
@@ -567,14 +568,16 @@ def main(batch=False, seed=None, base_planner='birrt', motion_fallback=False,
             print('[ADAPTIVE]', json.dumps(event), flush=True)
 
         def attempt(view, retry):
+            # One member, or a same-class window whose order the task planner chooses.
             nonlocal cost
-            body, = view.movable
-            stage = '{}_{}_{}'.format(len(plan), problem.body_names[body], int(retry))
+            bodies = list(view.movable)
+            stage = '{}_{}_{}'.format(len(plan), '+'.join(problem.body_names[b] for b in bodies), int(retry))
             run_stats.set_stage(stage)
             before = WorldSaver()
+            budget = max_time if retry else min(30, max_time) * len(bodies)
             with LockRenderer():
                 try:
-                    sub, price, _ = solve_one(view, max_time if retry else min(30, max_time))
+                    sub, price, _ = solve_one(view, budget)
                 finally:
                     before.restore()
             stats = run_stats.snapshot(stage)
@@ -582,33 +585,41 @@ def main(batch=False, seed=None, base_planner='birrt', motion_fallback=False,
                       for key in ('arm_path_disconnect', 'arm_path_pick', 'arm_path_place', 'base_queries')}
             if sub is None:
                 return 'no_plan', detail
-            if ([a[1] for n, a in sub if n == 'pick'] != [body] or
-                    [a[1] for n, a in sub if n == 'place'] != [body] or
+            picks = [a[1] for n, a in sub if n == 'pick']
+            places = [a[1] for n, a in sub if n == 'place']
+            if (sorted(picks) != sorted(bodies) or places != picks or
                     {a[1] for n, a in sub if n == 'disconnect'} != set(view.connections)):
-                raise RuntimeError('Expected one extraction and all incident releases')
-            target, = [a[2] for n, a in sub if n == 'place']
+                raise RuntimeError('Expected one extraction per member and all incident releases')
+            targets = {a[1]: a[2] for n, a in sub if n == 'place'}
             cmds = post_process_with_disconnect(view, sub, teleport=False)
+            checks = []
             try:
                 apply_checked_commands(problem, State(), cmds,
                                        time_step=.02 if has_gui() and not batch else 0.)
-                actual = get_pose(body)
-                error = float(np.linalg.norm(np.subtract(actual[0], target.value[0])))
-                angle = 2. * math.acos(min(1., abs(float(np.dot(actual[1], target.value[1])))))
-                if not (error <= .02 and angle <= .3):
-                    raise RuntimeError('Placement out of tolerance')
+                for body in places:
+                    actual = get_pose(body)
+                    target = targets[body]
+                    error = float(np.linalg.norm(np.subtract(actual[0], target.value[0])))
+                    angle = 2. * math.acos(min(1., abs(float(np.dot(actual[1], target.value[1])))))
+                    if not (error <= .02 and angle <= .3):
+                        raise RuntimeError('Placement out of tolerance')
+                    checks.append((body, error, angle))
             except RuntimeError as exc:
                 before.restore()
                 detail['error'] = str(exc)
                 return 'rejected', detail
-            print('[EXECUTION CHECK] {} position_error={:.6f} orientation_error={:.6f}'.format(
-                problem.body_names[body], error, angle))
+            for body, error, angle in checks:
+                print('[EXECUTION CHECK] {} position_error={:.6f} orientation_error={:.6f}'.format(
+                    problem.body_names[body], error, angle))
             plan.extend(sub)
             cost += float(price or 0.)
             saved = save_plan_json(problem, plan, checkpoint, cost, planner_name, seed=seed)
             os.replace(saved, checkpoint.replace('.log', '_checked.json'))
+            if len(bodies) > 1:
+                detail['order'] = places
             return 'placed', detail
 
-        if not schedule(problem, needs, xy, attempt, emit):
+        if not schedule(problem, needs, xy, attempt, emit, window=adaptive_window):
             plan = None
         staged_executed = True
     elif staged and len(getattr(problem, 'group_order', ())) > 1:
@@ -878,6 +889,9 @@ if __name__ == '__main__':
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument('--adaptive-stages', action='store_true',
                        help='Prioritize classes dynamically using manifest support contacts.')
+    parser.add_argument('--adaptive-window', type=int, default=1,
+                        help='With --adaptive-stages, let the task planner order up to this many '
+                             'eligible members of the leading class per solve (1 = one member).')
     modes.add_argument('--staged', dest='staged', action='store_true',
                         help='Plan each removal group in order as its own small '
                              'problem (lower groups kept as fixed obstacles). Splits '
@@ -899,6 +913,6 @@ if __name__ == '__main__':
          view_scene=args.view_scene,
          exclude_groups=(set(g.strip() for g in args.exclude_groups.split(','))
                          if args.exclude_groups else None),
-         staged=args.staged, adaptive_stages=args.adaptive_stages, collision_check_order=args.collision_check_order,
+         staged=args.staged, adaptive_stages=args.adaptive_stages, adaptive_window=args.adaptive_window, collision_check_order=args.collision_check_order,
          arm_cost_weight=args.arm_cost_weight, search_mode=args.search_mode,
          min_iterations=args.min_iterations)

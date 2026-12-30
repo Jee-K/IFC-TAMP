@@ -163,6 +163,7 @@ def parser():
     p.add_argument('--ik-cap',type=int,default=1);p.add_argument('--touch-cap',type=int,default=3)
     p.add_argument('--poses',type=int,default=3);p.add_argument('--skeletons',type=int,default=4)
     p.add_argument('--sample-ratio',type=float,default=3.)
+    p.add_argument('--adaptive-window',type=int,default=1,help='With --planning adaptive, members of one class the task planner may order per solve (1 = one member).')
     p.add_argument('--output',type=Path);p.add_argument('--resume',type=Path)
     p.add_argument('--prepare-only',action='store_true',help='Freeze code and inspect scenes, then stop before any planner trial.')
     p.add_argument('--dry-run',action='store_true',help='Print settings/scene selection without creating a campaign or running planning.')
@@ -264,6 +265,7 @@ def command_for(config,example,planner,seed):
         '--search-mode',config['search_mode'],'--arm-cost-weight',str(config['arm_cost_weight'])]
     if config['planning']=='staged':args+=['--staged']
     if config['planning']=='adaptive':args+=['--adaptive-stages']
+    if config['planning']=='adaptive' and config.get('adaptive_window',1)>1:args+=['--adaptive-window',str(config['adaptive_window'])]
     for key in ('scene','ifc'):
         if key in item:args+=['--'+key,item[key]]
     if item['exclude_groups']:args+=['--exclude-groups',','.join(item['exclude_groups'])]
