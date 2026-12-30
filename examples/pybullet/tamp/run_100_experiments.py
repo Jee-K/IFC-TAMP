@@ -152,7 +152,7 @@ def parser():
     p.add_argument('--task-planner',choices=['ff-astar2','ff-lazy','ff-eager','cea-wastar2','dijkstra'],default='ff-lazy')
     p.add_argument('--algorithm',choices=['adaptive','focused','binding','incremental'],default='adaptive')
     p.add_argument('--ik-solver',choices=['pybullet','pybullet_nullspace'],default='pybullet')
-    p.add_argument('--planning',choices=['staged','whole'],default='staged')
+    p.add_argument('--planning',choices=['staged','whole','adaptive'],default='staged')
     p.add_argument('--cost-mode',choices=['distance','unit'],default='distance')
     p.add_argument('--search-mode',choices=['first','anytime'],default='first')
     p.add_argument('--max-time',type=int,default=300,help='Search budget per group for staged planning, per problem otherwise.')
@@ -263,6 +263,7 @@ def command_for(config,example,planner,seed):
         '--mppi',config['mppi'],'--max-time',str(config['max_time']),'--collision-check-order','early',
         '--search-mode',config['search_mode'],'--arm-cost-weight',str(config['arm_cost_weight'])]
     if config['planning']=='staged':args+=['--staged']
+    if config['planning']=='adaptive':args+=['--adaptive-stages']
     for key in ('scene','ifc'):
         if key in item:args+=['--'+key,item[key]]
     if item['exclude_groups']:args+=['--exclude-groups',','.join(item['exclude_groups'])]
@@ -287,6 +288,7 @@ def run_trial(out,config,example,planner,seed):
     wd=parent/('attempt_{:02d}'.format(number));wd.mkdir()
     console=wd/'console.log';command=command_for(config,example,planner,seed)
     groups=len(config['scene_info'][example]['group_order']) if config['planning']=='staged' else 1
+    if config['planning']=='adaptive':groups=config['scene_info'][example]['members']
     timeout=config['timeout'] or (max(1,groups)*(config['max_time']+20)+120)
     env=os.environ.copy()
     env['PYTHONHASHSEED']=str(seed)

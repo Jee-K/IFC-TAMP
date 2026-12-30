@@ -1,0 +1,77 @@
+name: Adaptive three-class deck
+on:
+  push:
+    branches: [experiment/grid90-test]
+    paths: ['.github/workflows/adaptive-deck.yml']
+permissions:
+  contents: read
+  statuses: write
+jobs:
+  solve:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 155
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      BIM_TAMP_LOG_DIR: ${{ github.workspace }}/diagnostic
+      PYTHONHASHSEED: '17'
+      EXP_TOUCH_CAP: '3'
+      EXP_IK_CAP: '1'
+      EXP_SKELETONS: '4'
+      EXP_POSES: '3'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Install dependencies and compile Fast Downward
+        run: |
+          python -m pip install -r requirements.txt
+          python downward/build.py release -j2
+      - name: Solve without a target or prescribed bay
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p diagnostic
+          cp experiments/bay10/Deck250_layer.json diagnostic/scene.json
+          env -u GH_TOKEN timeout 8400 python -u examples/pybullet/tamp/planner.py --batch \
+            --scene "$PWD/diagnostic/scene.json" --adaptive-stages --seed 17 --max-time 90 \
+            --mppi off --task-planner ff-lazy --base-planner birrt > diagnostic/console.txt 2>&1 &
+          pid=$!
+          while kill -0 "$pid" 2>/dev/null; do
+            python experiments/bay10/progress.py running || true
+            sleep 45
+          done
+          wait "$pid"
+      - name: Audit last checked prefix
+        if: always()
+        run: |
+          cd diagnostic
+          tail -c 1800 console.txt
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          data=json.loads(next(Path('.').glob('*_checked.json')).read_text())
+          data['metadata'].update(scene_file='scene.json',ifc_file=None)
+          Path('plan.json').write_text(json.dumps(data,separators=(',',':')))
+          PY
+          python ../examples/pybullet/tamp/replay_plan.py plan.json --headless --audit --report audit.json
+      - name: Summarize
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python experiments/bay10/progress.py final
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: adaptive-deck-17
+          path: |
+            diagnostic/*.jsonl
+            diagnostic/scene.json
+            diagnostic/plan.json
+            diagnostic/audit.json
+            diagnostic/console.txt
+          retention-days: 14

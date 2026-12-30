@@ -402,7 +402,7 @@ def main(batch=False, seed=None, base_planner='birrt', motion_fallback=False,
          selected_guids=None, select_ifc_types=False,
          scene_path=None, view_scene=False, exclude_groups=None,
          staged=False, collision_check_order='early', arm_cost_weight=1.,
-         search_mode='first', min_iterations=0):
+         search_mode='first', min_iterations=0, adaptive_stages=False):
     logger = setup_logging()
     run_stats = get_run_statistics()
     run_stats.log_path = logger.log_file.name
@@ -515,7 +515,7 @@ def main(batch=False, seed=None, base_planner='birrt', motion_fallback=False,
 
     saver = WorldSaver()
 
-    def solve_one(prob):
+    def solve_one(prob, budget=max_time):
         pp = pddlstream_from_problem(
             prob, collisions=True, pose_collisions=True, motion_collisions=True,
             teleport=False, pre_sample_poses=True, max_poses_per_obj=int(os.environ.get("EXP_POSES", "4")),
@@ -530,7 +530,7 @@ def main(batch=False, seed=None, base_planner='birrt', motion_fallback=False,
                   os.environ.get('EXP_UNIT', '0') == '1',
                   os.environ.get('EXP_ALGORITHM', 'adaptive'), success_cost, min_iterations))
         tracked_solve = run_stats.track('tamp_search', success=lambda result: result[0] is not None)(solve)
-        sol = tracked_solve(pp, max_time=max_time, success_cost=success_cost, verbose=True, unit_costs=(os.environ.get("EXP_UNIT", "0") == "1"),
+        sol = tracked_solve(pp, max_time=budget, success_cost=success_cost, verbose=True, unit_costs=(os.environ.get("EXP_UNIT", "0") == "1"),
                     algorithm=os.environ.get("EXP_ALGORITHM", "adaptive"),
                     effort_weight=(None if os.environ.get("EXP_EFFORT", "1") == "none" else float(os.environ.get("EXP_EFFORT", "1"))), planner=task_planner,
                     reorder=('early-collision' if collision_check_order == 'early' else True),
@@ -547,7 +547,67 @@ def main(batch=False, seed=None, base_planner='birrt', motion_fallback=False,
         'base_pose': {'position': list(get_pose(robot)[0]), 'orientation': list(get_pose(robot)[1])}}
     solve_start = time.time()
     staged_executed = False
-    if staged and len(getattr(problem, 'group_order', ())) > 1:
+    if adaptive_stages:
+        import json
+        from adaptive_stages import schedule, support_graph
+        plan, cost = [], 0.
+        needs = support_graph(problem)
+        xy = {b: get_point(b)[:2] for b in problem.movable}
+        checkpoint = logger.log_file.name.replace('.log', '_adaptive.log')
+        trace = logger.log_file.name.replace('.log', '_adaptive.jsonl')
+
+        def emit(event):
+            with open(trace, 'a') as stream:
+                print(json.dumps(event), file=stream)
+            print('[ADAPTIVE]', json.dumps(event), flush=True)
+
+        def attempt(view, retry):
+            nonlocal cost
+            body, = view.movable
+            stage = '{}_{}'.format(len(plan), problem.body_names[body])
+            run_stats.set_stage(stage)
+            before = WorldSaver()
+            with LockRenderer():
+                try:
+                    sub, price, _ = solve_one(view, max_time if retry else min(15, max_time))
+                finally:
+                    before.restore()
+            stats = run_stats.snapshot(stage)
+            detail = {key: [stats[key]['successes'], stats[key]['attempts']]
+                      for key in ('arm_path_disconnect', 'arm_path_pick', 'arm_path_place', 'base_queries')}
+            if sub is None:
+                return 'no_plan', detail
+            if ([a[1] for n, a in sub if n == 'pick'] != [body] or
+                    [a[1] for n, a in sub if n == 'place'] != [body] or
+                    {a[1] for n, a in sub if n == 'disconnect'} != set(view.connections)):
+                raise RuntimeError('Expected one extraction and all incident releases')
+            target, = [a[2] for n, a in sub if n == 'place']
+            cmds = post_process_with_disconnect(view, sub, teleport=False)
+            try:
+                apply_checked_commands(problem, State(), cmds,
+                                       time_step=.02 if has_gui() and not batch else 0.)
+                actual = get_pose(body)
+                error = float(np.linalg.norm(np.subtract(actual[0], target.value[0])))
+                angle = 2. * math.acos(min(1., abs(float(np.dot(actual[1], target.value[1])))))
+                if not (error <= .02 and angle <= .3):
+                    raise RuntimeError('Placement out of tolerance')
+            except RuntimeError as exc:
+                before.restore()
+                detail['error'] = str(exc)
+                return 'rejected', detail
+            print('[EXECUTION CHECK] {} position_error={:.6f} orientation_error={:.6f}'.format(
+                problem.body_names[body], error, angle))
+            plan.extend(sub)
+            cost += float(price or 0.)
+            saved = save_plan_json(problem, plan, checkpoint, cost, planner_name, seed=seed)
+            os.replace(saved, checkpoint.replace('.log', '_checked.json'))
+            return 'placed', detail
+
+        import math
+        if not schedule(problem, needs, xy, attempt, emit):
+            plan = None
+        staged_executed = True
+    elif staged and len(getattr(problem, 'group_order', ())) > 1:
         plan = []
         cost = 0.0
         stage_commands = []
@@ -811,7 +871,10 @@ if __name__ == '__main__':
     parser.add_argument('--exclude-groups', dest='exclude_groups', type=str, default=None,
                         help='Comma-separated member groups to drop from the IFC scene '
                              '(e.g. "blocking"). Groups: blocking, joist, beam, column.')
-    parser.add_argument('--staged', dest='staged', action='store_true',
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument('--adaptive-stages', action='store_true',
+                       help='Prioritize classes dynamically using manifest support contacts.')
+    modes.add_argument('--staged', dest='staged', action='store_true',
                         help='Plan each removal group in order as its own small '
                              'problem (lower groups kept as fixed obstacles). Splits '
                              'a large disassembly into fast per-group sub-plans.')
@@ -832,6 +895,6 @@ if __name__ == '__main__':
          view_scene=args.view_scene,
          exclude_groups=(set(g.strip() for g in args.exclude_groups.split(','))
                          if args.exclude_groups else None),
-         staged=args.staged, collision_check_order=args.collision_check_order,
+         staged=args.staged, adaptive_stages=args.adaptive_stages, collision_check_order=args.collision_check_order,
          arm_cost_weight=args.arm_cost_weight, search_mode=args.search_mode,
          min_iterations=args.min_iterations)

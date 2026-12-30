@@ -70,9 +70,13 @@ def build_initial_facts(problem):
         if len(surfaces) != 1:
             raise ValueError('Ordered placement requires one target surface per group')
         surface = next(iter(surfaces))
-        member_dimensions = [object_dimensions(b) for b in members]
+        member_dimensions = [object_dimensions(b) for b in getattr(problem, 'layout_members', members)]
         upright = group in getattr(problem, 'upright_placement_groups', set())
         layout = ordered_layout(member_dimensions, upright=upright)
+        offset = getattr(problem, 'slot_index', 0)
+        if hasattr(problem, 'slot_index'):
+            # Prior placements remain real fixed obstacles in a singleton solve.
+            layout['centers'] = [layout['centers'][offset]]
         original_face = getattr(problem, 'original_resting_face', False)
         if original_face:
             envelope = tuple(np.max([original_resting_orientation(d)[0]
@@ -89,7 +93,7 @@ def build_initial_facts(problem):
         init += [('NextPlacementSlot', grp_obj(group), tokens[0])]
         for rank, (dx, dy) in enumerate(layout['centers']):
             slot = tokens[rank]
-            placement_slots[slot] = dict(group=group, rank=rank+1, surface=surface,
+            placement_slots[slot] = dict(group=group, rank=offset+rank+1, surface=surface,
                 center=(float(center[0]+dx), float(center[1]+dy)), top=float(bounds[1][2]),
                 envelope=envelope)
             init += [('PlacementSlot', slot, surface), ('SlotNext', slot, tokens[rank+1])]
