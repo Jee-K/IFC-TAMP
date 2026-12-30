@@ -17,6 +17,25 @@ done = [e['name'] for e in events if e['result']=='placed']
 miss = [e['name'] for e in events if e['result'] in ('no_plan','rejected')]
 last = events[-1] if events else {}
 info = f"{len(done)}/90 {last.get('result')} {last.get('name','')} miss={len(miss)} | "+','.join(done[-10:])
+recent = [e for e in events if e['result'] in ('placed','no_plan','rejected')]
+if recent:
+    item = recent[-1]
+    detail = item['detail']
+    info2 = '{} {} {}s '.format(item['name'], item['result'], item['seconds'])
+    info2 += detail.get('error') or ' '.join(k.split('_')[-1]+'='+str(v) for k,v in detail.items())
+    send('attempt',info2)
+    if not final and len(done):
+        send('sequence-'+str((len(done)-1)//15), ','.join(done[((len(done)-1)//15)*15:]))
+    recovered = []
+    for i, e in enumerate(recent):
+        if e['result'] != 'placed':
+            continue
+        previous = [j for j, other in enumerate(recent[:i]) if other['name']==e['name']]
+        if previous and any(a['result']=='placed' and a['group']>e['group']
+                            for a in recent[previous[0]+1:i]):
+            recovered.append(e['name']+'@'+str(e['step']))
+    if recovered:
+        send('recovered',','.join(recovered[-12:]))
 if final:
     audit = root/'audit.json'
     valid = audit.exists() and json.loads(audit.read_text())['valid']
@@ -29,7 +48,7 @@ if final:
     if len(done)!=90 or not valid:
         raise SystemExit(1)
 else:
-    send('progress',info,'pending')
+    send('progress',info,'success')
 if (root/'console.txt').exists():
     with (root/'console.txt').open('rb') as f:
         f.seek(max(0,os.fstat(f.fileno()).st_size-16000))

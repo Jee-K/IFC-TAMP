@@ -15,6 +15,7 @@ jobs:
       OMP_NUM_THREADS: '1'
       BIM_TAMP_LOG_DIR: ${{ github.workspace }}/diagnostic
       PYTHONHASHSEED: '17'
+      EXP_RATIO: '3.0'
       EXP_TOUCH_CAP: '3'
       EXP_IK_CAP: '1'
       EXP_SKELETONS: '4'
@@ -29,6 +30,8 @@ jobs:
           cache: pip
       - name: Install dependencies and compile Fast Downward
         run: |
+          python examples/pybullet/tamp/test_adaptive_stages.py
+          python experiments/bay10/test_check_adaptive.py
           python -m pip install -r requirements.txt
           python downward/build.py release -j2
       - name: Solve without a target or prescribed bay
@@ -43,7 +46,7 @@ jobs:
           pid=$!
           while kill -0 "$pid" 2>/dev/null; do
             python experiments/bay10/progress.py running || true
-            sleep 45
+            sleep 60
           done
           wait "$pid"
       - name: Audit last checked prefix
@@ -59,6 +62,8 @@ jobs:
           Path('plan.json').write_text(json.dumps(data,separators=(',',':')))
           PY
           python ../examples/pybullet/tamp/replay_plan.py plan.json --headless --audit --report audit.json
+          python ../experiments/bay10/check_adaptive.py . > analysis.json
+          cat analysis.json >> "$GITHUB_STEP_SUMMARY"
       - name: Summarize
         if: always()
         env:
@@ -73,5 +78,6 @@ jobs:
             diagnostic/scene.json
             diagnostic/plan.json
             diagnostic/audit.json
+            diagnostic/analysis.json
             diagnostic/console.txt
           retention-days: 14

@@ -549,6 +549,7 @@ def main(batch=False, seed=None, base_planner='birrt', motion_fallback=False,
     staged_executed = False
     if adaptive_stages:
         import json
+        import math
         from adaptive_stages import schedule, support_graph
         plan, cost = [], 0.
         needs = support_graph(problem)
@@ -564,12 +565,12 @@ def main(batch=False, seed=None, base_planner='birrt', motion_fallback=False,
         def attempt(view, retry):
             nonlocal cost
             body, = view.movable
-            stage = '{}_{}'.format(len(plan), problem.body_names[body])
+            stage = '{}_{}_{}'.format(len(plan), problem.body_names[body], int(retry))
             run_stats.set_stage(stage)
             before = WorldSaver()
             with LockRenderer():
                 try:
-                    sub, price, _ = solve_one(view, max_time if retry else min(15, max_time))
+                    sub, price, _ = solve_one(view, max_time if retry else min(30, max_time))
                 finally:
                     before.restore()
             stats = run_stats.snapshot(stage)
@@ -603,7 +604,6 @@ def main(batch=False, seed=None, base_planner='birrt', motion_fallback=False,
             os.replace(saved, checkpoint.replace('.log', '_checked.json'))
             return 'placed', detail
 
-        import math
         if not schedule(problem, needs, xy, attempt, emit):
             plan = None
         staged_executed = True

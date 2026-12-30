@@ -38,7 +38,11 @@ def candidate_view(problem, body, removed):
     group = problem.object_groups[body]
     view = copy(problem)
     view.movable = [body]
-    view.fixed = list(problem.fixed) + [b for b in problem.movable if b != body]
+    # robot_geometry.make_connection creates visual-only spheres.
+    markers = {getattr(c, 'marker', None) for c in problem.connections}
+    view.fixed = ([b for b in problem.fixed if b not in markers] +
+                  [b for b in problem.movable if b != body])
+    view.base_broad_phase = BaseObstacles
     view.connections = [c for c in problem.connections
                         if body in c.bodies and removed.isdisjoint(c.bodies)]
     view.goal_on = [(b, s) for b, s in problem.goal_on if b == body]
@@ -92,3 +96,38 @@ def schedule(problem, needs, xy, attempt, emit):
             return False
     emit(dict(result='complete', placed=len(removed)))
     return True
+
+
+class BaseObstacles:
+    """Broad phase for base path search with static box obstacles.
+
+    Recompute moving AABBs at every interpolated pose. Use a superset of
+    overlaps for both the robot and payload, expanded by 20 mm (the base
+    planner queries at most 5 mm). The original narrow phase, dense path
+    certification and checked execution are independent of this filter.
+    """
+    def __init__(self, robot, attachments, obstacles):
+        import pybullet as pb
+        self.bounds = pb.getAABB
+        moving = [robot] + [a.child for a in attachments]
+        self.links = [(b, i) for b in moving for i in range(-1, pb.getNumJoints(b))]
+        self.boxes = []
+        self.other = []
+        for b in obstacles:
+            if not isinstance(b, int) or pb.getNumJoints(b):
+                self.other.append(b)
+            else:
+                lo, hi = self.bounds(b)
+                self.boxes.append((b, lo[0]-.02, hi[0]+.02, lo[1]-.02, hi[1]+.02))
+
+    def __iter__(self):
+        yield from self.other
+        # Reject only in XY. Include all z values and all link shapes.
+        bounds = [self.bounds(b, i) for b, i in self.links]
+        xmin = min(lo[0] for lo, hi in bounds)
+        xmax = max(hi[0] for lo, hi in bounds)
+        ymin = min(lo[1] for lo, hi in bounds)
+        ymax = max(hi[1] for lo, hi in bounds)
+        for b, left, right, bottom, top in self.boxes:
+            if left <= xmax and right >= xmin and bottom <= ymax and top >= ymin:
+                yield b

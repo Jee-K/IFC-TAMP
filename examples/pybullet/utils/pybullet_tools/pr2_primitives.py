@@ -950,7 +950,9 @@ def get_motion_gen(problem, custom_limits={}, collisions=True, teleport=False):
             else:
                 goal_conf = base_values_from_pose(bq2.value)
             planner_kwargs = getattr(problem, 'planner_config', {'restarts': 16, 'max_iterations': 100})
-            raw_path = plan_base_motion(robot, goal_conf, problem.base_limits, obstacles=obstacles,
+            broad_phase = getattr(problem, 'base_broad_phase', None)
+            search_obstacles = broad_phase(robot, attachments, obstacles) if broad_phase else obstacles
+            raw_path = plan_base_motion(robot, goal_conf, problem.base_limits, obstacles=search_obstacles,
                                                 attachments=attachments, contact_obstacles=problem.surfaces, **planner_kwargs)
             if raw_path is None:
                 print('Failed motion plan!')
