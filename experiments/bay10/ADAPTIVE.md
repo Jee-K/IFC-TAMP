@@ -8,7 +8,19 @@ git worktree add --detach ../IFC-TAMP-adaptive origin/experiment/grid90-test
 cd ../IFC-TAMP-adaptive
 ```
 
-To bring only this experiment into a workstation development branch, copy the new adaptive module and deck files and review the small edits to planner.py, planning/problem.py and run_100_experiments.py. Keep the original staged and whole-problem modes available. No workflow files are needed locally.
+For a new branch based on local main, use the following from the original checkout instead. This applies only the relevant files relative to the original tested main commit. Review any conflicts if local development diverged. No workflow files are needed locally.
+
+```bash
+git fetch origin experiment/grid90-test
+git worktree add -b local/adaptive-deck ../IFC-TAMP-adaptive-local main
+cd ../IFC-TAMP-adaptive-local
+git diff b591da4e8ce447cd0db65b70d33890af4a57ef46 origin/experiment/grid90-test -- \
+  examples/pybullet/tamp/{adaptive_stages.py,test_adaptive_stages.py,planner.py,planning/problem.py,run_100_experiments.py} \
+  examples/pybullet/utils/pybullet_tools/pr2_primitives.py \
+  experiments/bay10/{ADAPTIVE.md,Deck250_layer.json,Deck250_layer.ifc,check_adaptive.py,test_check_adaptive.py} \
+  | git apply --3way --index
+git diff --cached --stat
+```
 
 ## Reproduce seed 17
 
@@ -20,7 +32,7 @@ python downward/build.py release -j2
 python examples/pybullet/tamp/test_adaptive_stages.py
 python experiments/bay10/test_check_adaptive.py
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONHASHSEED=17
-export EXP_TOUCH_CAP=3 EXP_IK_CAP=1 EXP_SKELETONS=4 EXP_POSES=3
+export EXP_RATIO=3.0 EXP_TOUCH_CAP=3 EXP_IK_CAP=1 EXP_SKELETONS=4 EXP_POSES=3
 export BIM_TAMP_LOG_DIR="$(mktemp -d)"
 echo "$BIM_TAMP_LOG_DIR"
 python -u examples/pybullet/tamp/planner.py --batch \
@@ -31,13 +43,17 @@ python -u examples/pybullet/tamp/planner.py --batch \
 
 Use the JSON file to retain the directed support graph. The equivalent IFC is for inspection. Both describe nine identical bays with 250 mm posts and a top elevation of 310 mm. The three groups are grp_0 (36 joists), grp_1 (18 beams) and grp_2 (36 columns). These translate to three drop-off plates. No group encodes an end bay or a target joist.
 
-To use the campaign runner, select `--planning adaptive --sample-ratio 0.5` and specify the scene, seed and budgets explicitly. The independent PDDLStream search option `--algorithm adaptive` alone does not enable this scheduler. To compare strict ordering on the same scene, replace `--adaptive-stages` with `--staged` and give the larger per-group problem an appropriate time budget.
+To use the campaign runner, select `--planning adaptive --sample-ratio 3.0` and specify the scene, seed and budgets explicitly. The independent PDDLStream search option `--algorithm adaptive` alone does not enable this scheduler. To compare strict ordering on the same scene, replace `--adaptive-stages` with `--staged` and give the larger per-group problem an appropriate time budget.
+
+## Collision checks
+
+The adaptive solver omits noncolliding connection markers from its search view. During base search only, a conservative XY bounding-box test skips static boxes farther than the padded robot and payload bounds. It recomputes those bounds on each path sample. The returned base path still goes through the original dense collision certification. The execution check operates on the complete problem, and a separate replay audit checks the saved trajectories.
 
 ## Read the result
 
 The scheduler rejects inconsistent support contacts before planning. Every supporting member must wait until all members directly above it are removed. A candidate solve makes only one member movable. Other members remain collision obstacles, including objects on their plates. The planner handles current incident disconnects, pickup, transport and placement. Each accepted solution must pass the repository's execution checks. One continuous PyBullet world and a separate slot count per class are maintained throughout.
 
-The scheduler starts at the perimeter and uses distance from the last placement's original member position to break ties within a class. It revisits class priority after each success. A failed candidate is deferred until a removal within 1.25 m of its original XY position or a stalled sweep. The initial solve uses up to 15 seconds of planner budget per member. One full-budget sweep follows a stalled sweep. These are sampling heuristics, with no global backtracking or proof of infeasibility. A single stream call can overrun its budget. This implementation supports complete single-copy JSON scenes with vertical support contacts. It does not certify load-bearing stability.
+The scheduler starts at the perimeter and uses distance from the last placement's original member position to break ties within a class. It revisits class priority after each success. A failed candidate is deferred until a removal within 1.25 m of its original XY position or a stalled sweep. The initial solve uses up to 30 seconds of planner budget per member. One full-budget sweep follows a stalled sweep. These are sampling heuristics, with no global backtracking or proof of infeasibility. A single stream call can overrun its budget. This implementation supports complete single-copy JSON scenes with vertical support contacts. It does not certify load-bearing stability.
 
 The *adaptive.jsonl file contains starts, no-plan outcomes, rejected execution attempts and successful placements. The *checked.json file contains the last successfully executed prefix. A complete result requires 90 distinct placements and 108 unique releases. Look for a failed attempt, a completed lower-priority placement, then a successful retry of the same part. A sequence of mixed classes alone cannot establish that any specific removal was necessary.
 

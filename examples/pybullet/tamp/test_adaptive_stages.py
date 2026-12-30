@@ -6,7 +6,7 @@ from pathlib import Path
 from types import SimpleNamespace as Record
 import unittest
 
-from adaptive_stages import schedule, support_graph
+from adaptive_stages import BaseObstacles, schedule, support_graph
 
 
 def deck():
@@ -33,6 +33,20 @@ class AdaptiveStagesTest(unittest.TestCase):
     def setUp(self):
         self.p, self.xy = deck()
         self.needs = support_graph(self.p)
+
+    def test_base_filter_includes_payload_and_new_positions(self):
+        from unittest.mock import patch
+        # Static obstacle indices are positive. Robot and carried item move.
+        bounds = {(0, -1): ((0., 0.), (.1, .1)), (0, 0): ((.1, 0.), (.2, .1)),
+                  (1, -1): ((.5, 0.), (.6, .1)), (2, -1): ((.61, 0.), (.8, .1)),
+                  (3, -1): ((-.9, 0.), (-.8, .1)), (4, -1): ((.15, 0.), (.25, .1))}
+        pb = Record(getNumJoints=lambda b: int(b==0),
+                    getAABB=lambda b, i=-1: bounds[b, i])
+        with patch.dict('sys.modules', {'pybullet': pb}):
+            obstacles = BaseObstacles(0, [Record(child=1)], [2, 3, 4])
+            self.assertEqual(set(obstacles), {2, 4})
+            bounds[0, -1] = ((-.9, 0.), (-.8, .1))
+            self.assertEqual(set(obstacles), {2, 3, 4})
 
     def test_scene(self):
         self.assertEqual(self.p.group_order, ['grp_0', 'grp_1', 'grp_2'])
