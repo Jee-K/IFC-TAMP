@@ -56,6 +56,30 @@ class AdaptiveStagesTest(unittest.TestCase):
         self.assertEqual(Counter(len(v) for v in self.needs.values()), {0: 36, 4: 18, 1: 36})
         self.assertEqual(self.needs['B_NC_N'], {'J_NC_0','J_NC_1','J_NC_2','J_NC_3'})
 
+    def test_side_contacts_follow_group_order(self):
+        import tempfile
+        box = lambda lo, hi: dict(aabb_min=lo, aabb_max=hi)
+        members = [dict(guid='g1', name='blk', group='A', **box([0, 0, 0], [1, 1, 1])),
+                   dict(guid='g2', name='jst', group='B', **box([1, 0, 0], [2, 1, 1])),
+                   dict(guid='g3', name='jst2', group='B', **box([0, 1, 0], [1, 2, 1])),
+                   dict(guid='g4', name='bm', group='C', **box([2, 0, 0], [3, 1, 1]))]
+        edges = [dict(a='g1', b='g2', above=None, below=None, direction='x'),
+                 dict(a='g2', b='g3', above=None, below=None, direction='y'),
+                 dict(a='g4', b='g2', above=None, below=None, direction='x')]
+        def problem(edge_list, order=('A', 'B', 'C')):
+            f = tempfile.NamedTemporaryFile('w', suffix='.json', delete=False)
+            json.dump(dict(members=members, connections=edge_list), f); f.close()
+            names = [m['name'] for m in members]
+            guid = {m['guid']: m['name'] for m in members}
+            return Record(scene_path=f.name, scale=1, movable=names, body_names={n: n for n in names},
+                          object_groups={m['name']: m['group'] for m in members}, group_order=list(order),
+                          connections=[Record(bodies=(guid[e['a']], guid[e['b']])) for e in edge_list])
+        needs = support_graph(problem(edges))
+        # Earlier group first across groups; no order inside group B.
+        self.assertEqual(needs, {'blk': set(), 'jst': {'blk'}, 'jst2': set(), 'bm': {'jst'}})
+        with self.assertRaises(ValueError):
+            support_graph(problem(edges + [dict(a='g1', b='g3', above=None, below=None, direction='w')]))
+
     def test_stale_contacts(self):
         self.p.connections.pop()
         with self.assertRaises(ValueError):

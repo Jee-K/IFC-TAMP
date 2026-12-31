@@ -62,7 +62,7 @@ python experiments/bay10/test_check_adaptive.py
 python experiments/scaling/run_scaling.py --cases all --dry-run
 ```
 
-- Both test scripts should print `OK`: 8 tests and 3 tests.
+- Both test scripts should print `OK`: 9 tests and 3 tests.
 - The dry run checks Python, modules and the Fast Downward build. It prints one runner command per case without running anything.
 - Fix any `[WARN]` lines before going on.
 
@@ -86,6 +86,10 @@ Fill in the real environment name and repository path. Suggest running it inside
 python experiments/scaling/run_scaling.py --cases 9 --seed-start 0  --runs 50   # machine C
 python experiments/scaling/run_scaling.py --cases 9 --seed-start 50 --runs 50   # machine D
 ```
+
+**Earlier example scenes under the same protocol.** `--cases corner,floor8` runs `scenes/corner_2_7col.json` and `scenes/floor8_supports.json` with exactly the same settings, seeds and window. `floor8_supports.json` is `floor8.json` plus its 12 detected contacts; the original file is unchanged. These cases can be mixed with deck cases, e.g. `--cases 1-4,corner,floor8`. Two things differ for them:
+- These scenes include **side contacts**. The adaptive scheduler orders a side contact between two groups by the authored group order, earlier group first. Within one group, a side contact is a joint to release with no order. Only *touching* members wait, so the order differs from `--staged`, where a whole later group waits for the whole earlier group.
+- `verify` runs only the replay audit for them. `check_adaptive.py` is specific to decks of 10-member bays.
 
 **Resuming.** If a run stops, the user reruns **the same command**. Finished trials are skipped (the runner's `--resume`). A case started with different `--window`, `--runs` or `--seed-start` values is refused, so mixed protocols don't end up in one folder.
 

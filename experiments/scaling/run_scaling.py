@@ -28,6 +28,10 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 SCENES = HERE / 'Deck250_Compact'
 RUNNER = REPO / 'examples/pybullet/tamp/run_100_experiments.py'
+# Earlier example scenes, run under the identical protocol for comparison.
+# floor8_supports.json is floor8.json plus its 12 detected (side) contacts.
+EXTRA = {'corner': dict(json=REPO / 'examples/pybullet/tamp/scenes/corner_2_7col.json', components='11', bays='-'),
+         'floor8': dict(json=REPO / 'examples/pybullet/tamp/scenes/floor8_supports.json', components='8', bays='-')}
 
 # Fixed protocol, matching experiments/bay10/ADAPTIVE.md. Not exposed as flags on purpose.
 PROTOCOL = ['--planning', 'adaptive', '--max-time', '90', '--task-planner', 'ff-lazy',
@@ -37,27 +41,31 @@ PROTOCOL = ['--planning', 'adaptive', '--max-time', '90', '--task-planner', 'ff-
 
 
 def parse_cases(text):
-    """'all', '3', '1,2,3,4', '5-9' or mixtures such as '1-3,7'."""
+    """'all', '3', '1,2,3,4', '5-9', mixtures such as '1-3,7', plus 'corner' and 'floor8'."""
     if text.strip().lower() == 'all':
         return list(range(1, 10))
-    cases = set()
+    cases, named = set(), []
     for token in text.split(','):
-        token = token.strip()
+        token = token.strip().lower()
         if not token:
             continue
-        if '-' in token:
+        if token in EXTRA:
+            named.append(token)
+        elif '-' in token:
             lo, hi = (int(v) for v in token.split('-', 1))
             cases.update(range(min(lo, hi), max(lo, hi) + 1))
         else:
             cases.add(int(token))
-    if not cases or not all(1 <= c <= 9 for c in cases):
-        raise SystemExit('--cases must select values between 1 and 9, e.g. 1-4 or 1,2,3,4')
-    return sorted(cases)
+    if not (cases or named) or not all(1 <= c <= 9 for c in cases):
+        raise SystemExit("--cases must select 1-9 and/or corner, floor8, e.g. 1-4 or corner,floor8")
+    return sorted(cases) + sorted(set(named))
 
 
 def case_table():
     with (SCENES / 'Cases.csv').open() as f:
-        return {int(r['case']): r for r in csv.DictReader(f)}
+        table = {int(r['case']): dict(r, json=str(SCENES / r['json'])) for r in csv.DictReader(f)}
+    table.update({k: dict(v, json=str(v['json'])) for k, v in EXTRA.items()})
+    return table
 
 
 def git(*args):
@@ -76,6 +84,8 @@ def host_info():
 
 
 def case_dir(root, case, row):
+    if isinstance(case, str):
+        return root / 'case_{}_{}C'.format(case, row['components'])
     return root / 'case{:02d}_{}C'.format(case, row['components'])
 
 
@@ -112,7 +122,7 @@ def run(args):
         cases, args.seed_start, args.seed_start + args.runs - 1, args.window, root))
     for case in cases:
         row = table[case]
-        scene = SCENES / row['json']
+        scene = Path(row['json'])
         out = case_dir(root, case, row)
         if (out / 'config.json').exists():
             command = [sys.executable, str(RUNNER), '--resume', str(out)]
@@ -141,7 +151,7 @@ def run(args):
 def collect(root, table):
     """Merge each case's runs.csv into one table with case/bay/component columns."""
     rows, fields = [], ['case', 'bays', 'components']
-    for case, row in sorted(table.items()):
+    for case, row in sorted(table.items(), key=lambda kv: (isinstance(kv[0], str), str(kv[0]).zfill(2))):
         path = case_dir(root, case, row) / 'runs.csv'
         if not path.exists():
             continue
@@ -187,9 +197,14 @@ def verify(args):
                                     '--headless', '--audit', '--report', 'audit.json'],
                                    cwd=diag, env=env, stdout=log, stderr=subprocess.STDOUT)
             audit = json.loads(report.read_text()) if report.exists() else {}
-            check = subprocess.run([sys.executable, str(code / 'experiments/bay10/check_adaptive.py'), str(diag)],
-                                   capture_output=True, text=True)
-            verdict = json.loads(check.stdout) if check.returncode == 0 else {}
+            if isinstance(case, str):
+                # check_adaptive.py only understands 10-member deck bays; rely on the audit here.
+                check = subprocess.CompletedProcess([], 0, '{}', '')
+                verdict = dict(complete=None)
+            else:
+                check = subprocess.run([sys.executable, str(code / 'experiments/bay10/check_adaptive.py'), str(diag)],
+                                       capture_output=True, text=True)
+                verdict = json.loads(check.stdout) if check.returncode == 0 else {}
             results.append(dict(case=case, seed=r['seed'], audit_valid=audit.get('valid'),
                                 audit_failures=json.dumps(audit.get('failure_counts')),
                                 samples=audit.get('samples'), checker_ok=check.returncode == 0,
@@ -209,7 +224,8 @@ def verify(args):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('action', nargs='?', choices=['run', 'verify'], default='run')
-    p.add_argument('--cases', required=True, help="Cases 1-9 (bays): 'all', '1-4', '1,2,3,4', '5-9', '1-3,7'")
+    p.add_argument('--cases', required=True, help="Cases 1-9 (bays): 'all', '1-4', '1,2,3,4', '5-9', '1-3,7'; "
+                   "earlier scenes 'corner', 'floor8' (same protocol)")
     p.add_argument('--runs', type=int, default=100, help='Seeds per case (default 100)')
     p.add_argument('--seed-start', type=int, default=0, help='First seed (default 0, i.e. seeds 0-99)')
     p.add_argument('--window', type=int, default=3,

@@ -19,18 +19,43 @@ def support_graph(problem):
         raise ValueError('Expected a complete scene with unique names and GUIDs')
     needs = {b: set() for b in names.values()}
     contacts = Counter(frozenset(c.bodies) for c in problem.connections)
+    rank = {g: i for i, g in enumerate(problem.group_order)}
     for edge in scene['connections']:
-        upper, lower = members[edge['above']], members[edge['below']]
-        a, b = names[upper['name']], names[lower['name']]
-        if (edge.get('direction', 'z') != 'z' or a == b or
-                abs(upper['aabb_min'][2] - lower['aabb_max'][2]) > 1e-5 or
-                any(min(upper['aabb_max'][i], lower['aabb_max'][i]) <=
-                    max(upper['aabb_min'][i], lower['aabb_min'][i]) for i in (0, 1))):
-            raise ValueError('Expected a vertical support contact')
-        needs[b].add(a)
+        direction = edge.get('direction', 'z')
+        if direction == 'z':
+            # Vertical support: the upper member is removed before the one it rests on.
+            upper, lower = members[edge['above']], members[edge['below']]
+            a, b = names[upper['name']], names[lower['name']]
+            if (a == b or abs(upper['aabb_min'][2] - lower['aabb_max'][2]) > 1e-5 or
+                    any(min(upper['aabb_max'][i], lower['aabb_max'][i]) <=
+                        max(upper['aabb_min'][i], lower['aabb_min'][i]) for i in (0, 1))):
+                raise ValueError('Expected a vertical support contact')
+            needs[b].add(a)
+        elif direction in ('x', 'y'):
+            # Side contact: a joint to release. Order only from the authored group
+            # order (earlier group first); none within one group.
+            a, b = names[members[edge['a']]['name']], names[members[edge['b']]['name']]
+            if a == b:
+                raise ValueError('Expected a contact between two members')
+            ra, rb = rank[problem.object_groups[a]], rank[problem.object_groups[b]]
+            if ra < rb:
+                needs[b].add(a)
+            elif rb < ra:
+                needs[a].add(b)
+        else:
+            raise ValueError('Unknown contact direction {!r}'.format(direction))
         contacts[frozenset((a, b))] -= 1
     if any(contacts.values()):
         raise ValueError('Support edges disagree with simulator contacts')
+    # Fail closed if vertical supports and group order contradict each other.
+    pending, cleared = dict(needs), set()
+    while pending:
+        ready = [b for b, v in pending.items() if v <= cleared]
+        if not ready:
+            raise ValueError('Contact precedence contains a cycle')
+        cleared.update(ready)
+        for b in ready:
+            del pending[b]
     return needs
 
 
