@@ -96,7 +96,7 @@ python experiments/scaling/run_scaling.py --cases 9 --seeds 25-49   # machine D
 ## 5. Where the results go
 
 ```
-~/ifc-tamp-scaling-runs-<task planner>/<hostname>/   (ff-lazy: ~/ifc-tamp-scaling-runs/)
+~/ifc-tamp-scaling-runs/<config name>/<hostname>/   e.g. ff-astar2_adaptive_max90_window3_seeds0-49/
   host.json            CPU, cores, Python, commit, branch, dirty flag
   scaling_runs.csv     all finished trials of all cases on this host, with case/bays/components columns
   caseNN_<C>C/         one run_100_experiments campaign per case
@@ -106,7 +106,7 @@ python experiments/scaling/run_scaling.py --cases 9 --seeds 25-49   # machine D
     trials/custom_birrt_seedNNNNNN/attempt_01/{console.log, log/...}
 ```
 
-- Each task planner has its own default root, so ff-astar2 results never mix with the earlier ff-lazy folders. `verify` needs the same `--task-planner` (or `--output-root`) as the run.
+- The config folder name is `<task planner>_<algorithm>_max<max time>_window<k>_seeds<first>-<last>`, so different configurations never share a folder. `verify` needs the same `--task-planner`, `--window` and `--seeds` as the run, so it finds the same folder.
 - `--output-root DIR` changes the root. It has to be outside the repository.
 - `status` in `runs.csv`: `success`, `fail` (stalled or no plan) or `timeout` are experimental outcomes. `error` means a crash or a rejected execution, so look at its `console.log`.
 

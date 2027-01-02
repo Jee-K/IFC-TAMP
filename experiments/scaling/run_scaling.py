@@ -10,9 +10,9 @@ Examples (from the repository root, environment active):
     python experiments/scaling/run_scaling.py --cases 1,2,3,4 --seeds 0-49
     python experiments/scaling/run_scaling.py --cases 5-9 --seeds 0-49
     python experiments/scaling/run_scaling.py verify --cases 1-4   # audit successful trials
-The task planner defaults to ff-astar2 (--task-planner). Results for each task planner
-go to their own default root: ~/ifc-tamp-scaling-runs-<planner> (ff-lazy keeps the
-original ~/ifc-tamp-scaling-runs).
+The task planner defaults to ff-astar2 (--task-planner). Results are saved under a folder
+named after the configuration, e.g.
+    ~/ifc-tamp-scaling-runs/ff-astar2_adaptive_max90_window3_seeds0-49/<hostname>/case01_10C
 
 See experiments/scaling/SCALING.md.
 """
@@ -153,11 +153,16 @@ def run(args):
         print('\n[SCALING DONE] combined table: {}'.format(root / 'scaling_runs.csv'))
 
 
+def config_name(args):
+    """Folder name for one configuration, e.g. ff-astar2_adaptive_max90_window3_seeds0-49."""
+    max_time = PROTOCOL[PROTOCOL.index('--max-time') + 1]
+    algorithm = PROTOCOL[PROTOCOL.index('--algorithm') + 1]
+    return '{}_{}_max{}_window{}_seeds{}-{}'.format(
+        args.task_planner, algorithm, max_time, args.window, args.seed_start, args.seed_start + args.runs - 1)
+
+
 def output_root(args):
-    if args.output_root:
-        return Path(args.output_root).expanduser().resolve()
-    suffix = '' if args.task_planner == 'ff-lazy' else '-' + args.task_planner
-    return (Path.home() / ('ifc-tamp-scaling-runs' + suffix)).resolve()
+    return Path(args.output_root).expanduser().resolve() / config_name(args)
 
 
 def parse_seeds(text):
@@ -254,9 +259,8 @@ def main():
                    help='Fast Downward task planner (default ff-astar2)')
     p.add_argument('--window', type=int, default=3,
                    help='Adaptive window size: task planner orders up to this many same-class members (default 3; 1 = one member per solve)')
-    p.add_argument('--output-root', default=None,
-                   help='Results go to <root>/<hostname>/caseNN_<C>C (default ~/ifc-tamp-scaling-runs-<task planner>; '
-                        'ff-lazy uses ~/ifc-tamp-scaling-runs)')
+    p.add_argument('--output-root', default='~/ifc-tamp-scaling-runs',
+                   help='Results go to <root>/<config name>/<hostname>/caseNN_<C>C (default ~/ifc-tamp-scaling-runs)')
     p.add_argument('--dry-run', action='store_true', help='Print the per-case commands without running anything')
     args = p.parse_args()
     if args.seeds:
