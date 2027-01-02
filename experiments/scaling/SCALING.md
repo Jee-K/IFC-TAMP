@@ -5,7 +5,7 @@
 
 ## What the experiment is
 
-The compact Deck250 series in `Deck250_Compact/` has 9 cases. Case *n* has *n* bays of 10 members each, so 10 to 90 components. The bays are added in the order shown in `Deck250_Compact/README.md`, and `Cases.csv` lists every case. Each case is planned with the adaptive scheduler (`--planning adaptive`), with a window of 3. In each solve, the task planner chooses the order of up to 3 eligible members of the same class. Each case runs **100 seeds (0–99)**, like the earlier `run_100_experiments.py` campaigns.
+The compact Deck250 series in `Deck250_Compact/` has 9 cases. Case *n* has *n* bays of 10 members each, so 10 to 90 components. The bays are added in the order shown in `Deck250_Compact/README.md`, and `Cases.csv` lists every case. Each case is planned with the adaptive scheduler (`--planning adaptive`), with a window of 3. In each solve, the task planner chooses the order of up to 3 eligible members of the same class. Each case runs **100 seeds (0–99)** by default, like the earlier `run_100_experiments.py` campaigns. `--seeds 0-49` restricts it to a seed range. The task planner defaults to **ff-astar2** (`--task-planner`).
 
 The protocol is fixed inside `run_scaling.py`; don't change it:
 
@@ -13,7 +13,7 @@ The protocol is fixed inside `run_scaling.py`; don't change it:
 |---|---|
 | Planning | `--planning adaptive --adaptive-window 3` |
 | Budget | `--max-time 90` (30 s per member and solve on the first try, 90 s in a stall sweep) |
-| Planners | `ff-lazy` task planner, `birrt` base planner, PDDLStream `adaptive` |
+| Planners | `ff-astar2` task planner (default; `--task-planner` also accepts ff-lazy, ff-eager, cea-wastar2, dijkstra), `birrt` base planner, PDDLStream `adaptive` |
 | Sampling | ik-cap 1, touch-cap 3, poses 3, skeletons 4, sample-ratio 3.0 |
 | Other | mppi off, clutter 0, scale 1, `OMP_NUM_THREADS=1`, `OPENBLAS_NUM_THREADS=1`, `PYTHONHASHSEED=<seed>` |
 | Trial time limit | members × 110 s + 120 s (runner default, e.g. 10,020 s for 90 members) |
@@ -72,10 +72,10 @@ The user splits the cases across workstations. `--cases` accepts `all`, `5`, `1-
 
 ```bash
 # Workstation A
-conda activate <env> && cd <repo> && python experiments/scaling/run_scaling.py --cases 1-4
+conda activate <env> && cd <repo> && python experiments/scaling/run_scaling.py --cases 1-4 --seeds 0-49 --task-planner ff-astar2
 
 # Workstation B
-conda activate <env> && cd <repo> && python experiments/scaling/run_scaling.py --cases 5-9
+conda activate <env> && cd <repo> && python experiments/scaling/run_scaling.py --cases 5-9 --seeds 0-49 --task-planner ff-astar2
 ```
 
 Fill in the real environment name and repository path. Suggest running it inside `tmux` or `screen`, because campaigns take days.
@@ -83,20 +83,20 @@ Fill in the real environment name and repository path. Suggest running it inside
 **Run time.** One 90-member trial took about 1.5 h on the original workstation with window 1. Time grows with case size, so `--cases 5-9` is much heavier than `1-4`. For a better balance, the seed range can also be split across machines. Each machine then uses its own fixed seeds and writes to its own hostname folder:
 
 ```bash
-python experiments/scaling/run_scaling.py --cases 9 --seed-start 0  --runs 50   # machine C
-python experiments/scaling/run_scaling.py --cases 9 --seed-start 50 --runs 50   # machine D
+python experiments/scaling/run_scaling.py --cases 9 --seeds 0-24    # machine C
+python experiments/scaling/run_scaling.py --cases 9 --seeds 25-49   # machine D
 ```
 
 **Earlier example scenes under the same protocol.** `--cases corner,floor8` runs `scenes/corner_2_7col.json` and `scenes/floor8_supports.json` with exactly the same settings, seeds and window. `floor8_supports.json` is `floor8.json` plus its 12 detected contacts; the original file is unchanged. These cases can be mixed with deck cases, e.g. `--cases 1-4,corner,floor8`. Two things differ for them:
 - These scenes include **side contacts**. The adaptive scheduler orders a side contact between two groups by the authored group order, earlier group first. Within one group, a side contact is a joint to release with no order. Only *touching* members wait, so the order differs from `--staged`, where a whole later group waits for the whole earlier group.
 - `verify` runs only the replay audit for them. `check_adaptive.py` is specific to decks of 10-member bays.
 
-**Resuming.** If a run stops, the user reruns **the same command**. Finished trials are skipped (the runner's `--resume`). A case started with different `--window`, `--runs` or `--seed-start` values is refused, so mixed protocols don't end up in one folder.
+**Resuming.** If a run stops, the user reruns **the same command**. Finished trials are skipped (the runner's `--resume`). A case started with a different `--task-planner`, `--window` or seed range is refused, so mixed protocols don't end up in one folder.
 
 ## 5. Where the results go
 
 ```
-~/ifc-tamp-scaling-runs/<hostname>/
+~/ifc-tamp-scaling-runs-<task planner>/<hostname>/   (ff-lazy: ~/ifc-tamp-scaling-runs/)
   host.json            CPU, cores, Python, commit, branch, dirty flag
   scaling_runs.csv     all finished trials of all cases on this host, with case/bays/components columns
   caseNN_<C>C/         one run_100_experiments campaign per case
@@ -106,6 +106,7 @@ python experiments/scaling/run_scaling.py --cases 9 --seed-start 50 --runs 50   
     trials/custom_birrt_seedNNNNNN/attempt_01/{console.log, log/...}
 ```
 
+- Each task planner has its own default root, so ff-astar2 results never mix with the earlier ff-lazy folders. `verify` needs the same `--task-planner` (or `--output-root`) as the run.
 - `--output-root DIR` changes the root. It has to be outside the repository.
 - `status` in `runs.csv`: `success`, `fail` (stalled or no plan) or `timeout` are experimental outcomes. `error` means a crash or a rejected execution, so look at its `console.log`.
 

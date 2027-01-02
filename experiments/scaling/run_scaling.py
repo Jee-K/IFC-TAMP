@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deck250 compact scaling campaign: 1 to 9 bays (10 to 90 components), 100 seeds per case.
+"""Deck250 compact scaling campaign: 1 to 9 bays (10 to 90 components), 100 seeds per case by default.
 
 Each selected case is one run_100_experiments.py campaign (frozen code snapshot,
 fixed seeds, per-trial timeout, runs.csv/summary.json). Cases run one after another
@@ -7,9 +7,12 @@ so timings stay comparable. Re-running the same command resumes unfinished cases
 
 Examples (from the repository root, environment active):
     python experiments/scaling/run_scaling.py --cases 1-4 --dry-run
-    python experiments/scaling/run_scaling.py --cases 1,2,3,4
-    python experiments/scaling/run_scaling.py --cases 5-9
+    python experiments/scaling/run_scaling.py --cases 1,2,3,4 --seeds 0-49
+    python experiments/scaling/run_scaling.py --cases 5-9 --seeds 0-49
     python experiments/scaling/run_scaling.py verify --cases 1-4   # audit successful trials
+The task planner defaults to ff-astar2 (--task-planner). Results for each task planner
+go to their own default root: ~/ifc-tamp-scaling-runs-<planner> (ff-lazy keeps the
+original ~/ifc-tamp-scaling-runs).
 
 See experiments/scaling/SCALING.md.
 """
@@ -33,8 +36,9 @@ RUNNER = REPO / 'examples/pybullet/tamp/run_100_experiments.py'
 EXTRA = {'corner': dict(json=REPO / 'examples/pybullet/tamp/scenes/corner_2_7col.json', components='11', bays='-'),
          'floor8': dict(json=REPO / 'examples/pybullet/tamp/scenes/floor8_supports.json', components='8', bays='-')}
 
-# Fixed protocol, matching experiments/bay10/ADAPTIVE.md. Not exposed as flags on purpose.
-PROTOCOL = ['--planning', 'adaptive', '--max-time', '90', '--task-planner', 'ff-lazy',
+# Fixed protocol. The task planner (--task-planner, default ff-astar2), seeds and window are flags.
+TASK_PLANNERS = ('ff-astar2', 'ff-lazy', 'ff-eager', 'cea-wastar2', 'dijkstra')
+PROTOCOL = ['--planning', 'adaptive', '--max-time', '90',
             '--base-planners', 'birrt', '--algorithm', 'adaptive', '--mppi', 'off',
             '--clutter', '0', '--scale', '1', '--ik-cap', '1', '--touch-cap', '3',
             '--poses', '3', '--skeletons', '4', '--sample-ratio', '3.0']
@@ -111,15 +115,15 @@ def run(args):
     table = case_table()
     cases = parse_cases(args.cases)
     info = host_info()
-    root = Path(args.output_root).expanduser().resolve() / info['host']
+    root = output_root(args) / info['host']
     if root == REPO or REPO in root.parents:
         raise SystemExit('--output-root must be outside the repository')
     if info['dirty']:
         print('[WARN] Tracked files have uncommitted changes; the frozen snapshot will include them.')
     env = dict(os.environ, OMP_NUM_THREADS='1', OPENBLAS_NUM_THREADS='1')
     print('[SCALING] host={host} cpu="{cpu}" cores={cores} commit={commit} branch={branch}'.format(**info))
-    print('[SCALING] cases={} seeds={}..{} window={} output={}'.format(
-        cases, args.seed_start, args.seed_start + args.runs - 1, args.window, root))
+    print('[SCALING] cases={} seeds={}..{} task_planner={} window={} output={}'.format(
+        cases, args.seed_start, args.seed_start + args.runs - 1, args.task_planner, args.window, root))
     for case in cases:
         row = table[case]
         scene = Path(row['json'])
@@ -127,13 +131,14 @@ def run(args):
         if (out / 'config.json').exists():
             command = [sys.executable, str(RUNNER), '--resume', str(out)]
             saved = json.loads((out / 'config.json').read_text())
-            if (saved.get('adaptive_window', 1), saved['runs'], saved['seed_start']) != (args.window, args.runs, args.seed_start):
-                raise SystemExit('{} was started with window={} runs={} seed_start={}; use matching flags or a new --output-root'
-                                 .format(out, saved.get('adaptive_window', 1), saved['runs'], saved['seed_start']))
+            started = (saved['task_planner'], saved.get('adaptive_window', 1), saved['runs'], saved['seed_start'])
+            if started != (args.task_planner, args.window, args.runs, args.seed_start):
+                raise SystemExit('{} was started with task_planner={} window={} runs={} seed_start={}; '
+                                 'use matching flags or a new --output-root'.format(out, *started))
         else:
             command = [sys.executable, str(RUNNER), '--scene', str(scene), '--runs', str(args.runs),
                        '--seed-start', str(args.seed_start), '--adaptive-window', str(args.window),
-                       '--output', str(out)] + PROTOCOL
+                       '--task-planner', args.task_planner, '--output', str(out)] + PROTOCOL
         print('\n[CASE {}] {} bays, {} components -> {}'.format(case, row['bays'], row['components'], out), flush=True)
         if args.dry_run:
             print('  ' + ' '.join(command))
@@ -146,6 +151,22 @@ def run(args):
         collect(root, table)
     if not args.dry_run:
         print('\n[SCALING DONE] combined table: {}'.format(root / 'scaling_runs.csv'))
+
+
+def output_root(args):
+    if args.output_root:
+        return Path(args.output_root).expanduser().resolve()
+    suffix = '' if args.task_planner == 'ff-lazy' else '-' + args.task_planner
+    return (Path.home() / ('ifc-tamp-scaling-runs' + suffix)).resolve()
+
+
+def parse_seeds(text):
+    """'0-49' or '7' -> (seed_start, runs). Seeds must be one contiguous range."""
+    lo, _, hi = text.strip().partition('-')
+    lo, hi = int(lo), int(hi or lo)
+    if lo < 0 or hi < lo:
+        raise SystemExit("--seeds must be a range like 0-49")
+    return lo, hi - lo + 1
 
 
 def collect(root, table):
@@ -170,7 +191,7 @@ def verify(args):
     """Headless replay audit + independent checker for every successful trial (no planning)."""
     table = case_table()
     info = host_info()
-    root = Path(args.output_root).expanduser().resolve() / info['host']
+    root = output_root(args) / info['host']
     env = dict(os.environ, OMP_NUM_THREADS='1', OPENBLAS_NUM_THREADS='1')
     for case in parse_cases(args.cases):
         out = case_dir(root, case, table[case])
@@ -226,14 +247,20 @@ def main():
     p.add_argument('action', nargs='?', choices=['run', 'verify'], default='run')
     p.add_argument('--cases', required=True, help="Cases 1-9 (bays): 'all', '1-4', '1,2,3,4', '5-9', '1-3,7'; "
                    "earlier scenes 'corner', 'floor8' (same protocol)")
+    p.add_argument('--seeds', help="Seed range per case, e.g. 0-49 (overrides --runs/--seed-start)")
     p.add_argument('--runs', type=int, default=100, help='Seeds per case (default 100)')
     p.add_argument('--seed-start', type=int, default=0, help='First seed (default 0, i.e. seeds 0-99)')
+    p.add_argument('--task-planner', choices=TASK_PLANNERS, default='ff-astar2',
+                   help='Fast Downward task planner (default ff-astar2)')
     p.add_argument('--window', type=int, default=3,
                    help='Adaptive window size: task planner orders up to this many same-class members (default 3; 1 = one member per solve)')
-    p.add_argument('--output-root', default='~/ifc-tamp-scaling-runs',
-                   help='Results go to <root>/<hostname>/caseNN_<C>C (default ~/ifc-tamp-scaling-runs)')
+    p.add_argument('--output-root', default=None,
+                   help='Results go to <root>/<hostname>/caseNN_<C>C (default ~/ifc-tamp-scaling-runs-<task planner>; '
+                        'ff-lazy uses ~/ifc-tamp-scaling-runs)')
     p.add_argument('--dry-run', action='store_true', help='Print the per-case commands without running anything')
     args = p.parse_args()
+    if args.seeds:
+        args.seed_start, args.runs = parse_seeds(args.seeds)
     if args.runs <= 0 or args.seed_start < 0 or args.window < 1:
         raise SystemExit('runs and window must be positive, seed-start non-negative')
     (verify if args.action == 'verify' else run)(args)
